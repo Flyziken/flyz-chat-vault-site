@@ -1,35 +1,283 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flyz Chat Vault: a local archive for your AI chats</title><meta name="description" content="Flyz Chat Vault is a Chrome extension that saves the ChatGPT, Claude and Gemini conversations you choose into your browser, so you can search, compare and export them later."><link rel="icon" href="assets/icon128.png"><link rel="stylesheet" href="style.css"></head>
-<body><header class="nav wrap"><a class="brand" href="index.html"><img src="assets/icon128.png" alt="" width="28" height="28">Flyz Chat Vault</a><nav aria-label="Main"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="support.html">Support</a></nav></header>
-<main class="wrap">
-<section class="intro">
-<h1>A local archive for your AI chats</h1>
-<p>Flyz Chat Vault saves the ChatGPT, Claude and Gemini conversations you choose into your browser. Search them, see how a chat changed between saves, and export them when you need a copy.</p>
-<p><a id="availability" class="button" aria-disabled="true">Chrome Web Store link coming soon</a></p>
-<p class="note">Free during early access. No account. Your chats stay on your device.</p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flyz Chat Vault: a local archive for your AI chats</title>
+<meta name="description" content="Flyz Chat Vault is a Chrome extension that saves the ChatGPT, Claude and Gemini conversations you choose into your browser, so you can search, compare and export them later.">
+<link rel="icon" href="assets/icon128.png">
+<link rel="preload" href="assets/fonts-friendly/Fredoka-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts-friendly/Nunito-normal-200-1000-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts-friendly/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>(function(d,w){var c=d.documentElement.classList;c.add('js');if(w.matchMedia&&!w.matchMedia('(prefers-reduced-motion: reduce)').matches){c.add('will-play');}})(document,window);</script>
+<script src="site.js" defer onerror="document.documentElement.classList.remove('js','will-play')"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="brand" href="index.html"><img src="assets/icon128.png" alt="" width="28" height="28">Flyz Chat Vault</a>
+  <nav aria-label="Main"><a href="#why">Why</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="support.html">Support</a></nav>
+</header>
+
+<main id="main">
+
+<section class="hero intro">
+  <div class="hero__top wrap">
+    <div class="hero__talk">
+      <div class="hello"><h1>Take your AI chats with you</h1></div>
+      <p class="pitch">Hit a usage limit in the middle of something? Moving to another assistant? Keep your own copy of the conversation and carry on somewhere else.</p>
+    </div>
+    <div class="hero__say">
+      <p class="lede">Flyz Chat Vault saves the ChatGPT, Claude and Gemini conversations you choose into your browser. Search them, see how a chat changed between saves, and export them when you need a copy.</p>
+      <p class="hero__cta"><a id="availability" class="button" aria-disabled="true">Chrome Web Store link coming soon</a></p>
+      <p class="note">Free during early access. No account. Your chats stay on your device.</p>
+    </div>
+  </div>
+
+  <figure class="handoff wrap" id="handoff" data-step="2">
+    <div class="handoff__bar needs-js">
+      <button type="button" class="handoff__btn" id="handoff-btn">Start over</button>
+      <p class="sr-only" id="handoff-status" role="status"></p>
+    </div>
+
+    <div class="handoff__stations">
+      <div class="station station--from card" role="group" aria-labelledby="station-from">
+        <p class="station__head"><span class="station__name" id="station-from">ChatGPT</span></p>
+        <p class="chat-title">Trip plan: 4 days in Lisbon</p>
+        <p class="msg msg--user"><span class="sr-only">user: </span>Plan 4 days in Lisbon for two, mid-range budget.</p>
+        <p class="msg msg--bot"><span class="sr-only">assistant: </span>Day 1 — Alfama and the castle…</p>
+        <p class="limit"><span class="pill pill--coral">Usage limit reached</span></p>
+      </div>
+
+      <p class="route route--save">
+        <span class="route__label">you save</span>
+        <svg class="route__arrow route__arrow--h" viewBox="0 0 120 46" aria-hidden="true" focusable="false"><path class="route__dots" d="M8 36 Q60 0 102 25"/><path class="route__tip" d="M90 14 L105 27 L88 34"/></svg>
+        <svg class="route__arrow route__arrow--v" viewBox="0 0 46 64" aria-hidden="true" focusable="false"><path class="route__dots" d="M14 6 Q40 28 22 50"/><path class="route__tip" d="M10 42 L20 55 L33 45"/></svg>
+      </p>
+
+      <div class="station station--vault" role="group" aria-labelledby="station-vault">
+        <p class="station__head"><span class="station__name" id="station-vault">Your vault</span> <span class="station__sub">in your browser</span></p>
+        <div class="vault">
+          <div class="safe" aria-hidden="true">
+            <span class="safe__dial"></span>
+            <span class="safe__handle"></span>
+            <span class="safe__foot safe__foot--l"></span>
+            <span class="safe__foot safe__foot--r"></span>
+          </div>
+          <p class="kept"><span class="kept__title">Trip plan: 4 days in Lisbon</span> <span class="kept__meta">Dec 03, 2026 · 4 records</span></p>
+          <p class="saved"><span class="pill pill--mint"><span class="check" aria-hidden="true"></span>Saved on your device</span></p>
+        </div>
+      </div>
+
+      <p class="route route--carry">
+        <span class="route__label">you carry the file</span>
+        <svg class="route__arrow route__arrow--h" viewBox="0 0 120 46" aria-hidden="true" focusable="false"><path class="route__dots" d="M8 36 Q60 0 102 25"/><path class="route__tip" d="M90 14 L105 27 L88 34"/></svg>
+        <svg class="route__arrow route__arrow--v" viewBox="0 0 46 64" aria-hidden="true" focusable="false"><path class="route__dots" d="M14 6 Q40 28 22 50"/><path class="route__tip" d="M10 42 L20 55 L33 45"/></svg>
+      </p>
+
+      <div class="station station--to card" role="group" aria-labelledby="station-to">
+        <p class="station__head"><span class="station__name" id="station-to">Another assistant</span> <span class="station__sub">Claude, for example</span></p>
+        <p class="attach"><span class="pill pill--file file-pill"><span class="file-icon" aria-hidden="true"></span>Trip plan - 4 days in Lisbon.md</span></p>
+        <p class="msg msg--user msg--carry"><span class="sr-only">user: </span>Carry on from this conversation.</p>
+      </div>
+    </div>
+
+    <figcaption>An illustration of the idea, not the extension. The chat is fictional, and you move the exported file yourself.</figcaption>
+  </figure>
 </section>
 
-<figure class="lead-shot"><video class="shot" controls preload="none" playsinline poster="assets/promo-poster.jpg" width="1920" height="1080"><source src="assets/promo-1080p.mp4" type="video/mp4">Your browser cannot play this video. <a href="assets/promo-1080p.mp4">Download it</a> instead.</video><figcaption>A 42-second tour, with sound. The chats shown are fictional, and the save step in the popup is illustrated.</figcaption></figure>
-
-<section id="features" class="section">
-<h2>What it does</h2>
-<div class="feature"><div><h3>Your own archive</h3><p>Every saved chat lands in one place in your browser, with its title, source and date. Pin the ones you return to, and sort the rest with folders and tags.</p></div><img class="shot" src="assets/1-library-1280x800.png" alt="The Flyz Chat Vault archive with a list of saved chats, folders and tags, and one conversation open" width="1280" height="800" loading="lazy"></div>
-<div class="feature"><div><h3>Saves only when you ask</h3><p>Open a supported conversation, click the toolbar icon, confirm once and press <strong>Save</strong>. Nothing is saved in the background and the extension has no standing access to any site.</p></div><img class="shot" src="assets/5-popup-1280x800.png" alt="The Flyz Chat Vault popup ready to save the open ChatGPT conversation" width="1280" height="800" loading="lazy"></div>
-<div class="feature"><div><h3>Find it again</h3><p>Search every saved message. Use exact phrases, OR, exclusions, and filters for tags, folders and titles.</p></div><img class="shot" src="assets/2-search-1280x800.png" alt="Search results for a word across saved chats, with the matching message shown" width="1280" height="800" loading="lazy"></div>
-<div class="feature"><div><h3>See what changed</h3><p>Save the same chat again later and the earlier copy is kept. Compare two saves to see which messages were added, removed or edited.</p></div><img class="shot" src="assets/3-versions-1280x800.png" alt="A comparison of two saved versions of the same chat" width="1280" height="800" loading="lazy"></div>
-<div class="feature"><div><h3>Export your way</h3><p>Markdown, Obsidian note, HTML with images, CSV, text, JSON, DOCX, PDF, image or a full ZIP archive. Password-protected <code>.fvault</code> backups move your whole archive to another browser.</p></div><img class="shot" src="assets/4-export-1280x800.png" alt="The export menu listing the available formats" width="1280" height="800" loading="lazy"></div>
+<section id="why" class="why">
+  <div class="wrap">
+    <h2>When you need it</h2>
+    <div class="cases">
+      <div class="case case--sun">
+        <h3>Your limit ran out mid-chat</h3>
+        <p>Save the conversation, export it as Markdown or plain text, and give it to another assistant. You carry on with the context you already built instead of explaining everything again.</p>
+      </div>
+      <div class="case case--mint">
+        <h3>One chat holds months of history</h3>
+        <p>Some chats grow for months: health notes, a project, a plan. When that chat hits its length limit, or you simply want it safe, your own copy is already in your browser, searchable, and stored on your device.</p>
+      </div>
+      <div class="case case--white">
+        <h3>You are switching assistants</h3>
+        <p>Bring your history along. Import ChatGPT's own export file, download your whole archive as a ZIP, or move it to another browser with a password-protected <code>.fvault</code> backup.</p>
+      </div>
+    </div>
+    <p class="why__note">Flyz Chat Vault does not send anything to another assistant for you. It gives you the files, and you decide where they go. How much of a long chat another assistant can read at once depends on that assistant.</p>
+  </div>
 </section>
 
-<section id="privacy" class="section cols">
-<div><h2>Privacy</h2><p>Saved chats are stored in your browser. Flyz Chat Vault has no server, no account and no analytics. While saving, it reads the conversation from the provider's own site using the session already open in that tab; nothing is sent to us. Device encryption is optional.</p><p><a href="privacy.html">Read the privacy policy</a></p></div>
-<div><h2>Known limits</h2><ul class="list"><li>Gemini support is partial: only the part of the chat loaded on the page is saved.</li><li>Providers can change their sites at any time, and a save may miss messages, edits or images. Each save shows what it found.</li><li>Chrome on desktop only for now.</li></ul></div>
+<section class="reel" aria-label="Video tour">
+  <figure class="lead-shot wrap">
+    <div class="frame frame--video"><video class="shot" controls preload="none" playsinline poster="assets/promo-poster.jpg" width="1920" height="1080"><source src="assets/promo-1080p.mp4" type="video/mp4">Your browser cannot play this video. <a href="assets/promo-1080p.mp4">Download it</a> instead.</video></div>
+    <figcaption>A 42-second tour, with sound. The chats shown are fictional, and the save step in the popup is illustrated.</figcaption>
+  </figure>
 </section>
 
-<section class="section">
-<h2>Free early access</h2>
-<p>Every feature works for free during early access. Some are marked PRO; from version 1.1 they become part of a one-time Pro license, and early-access users get the founder price. Viewing, searching, backing up, deleting and exporting your saved chats to Markdown, TXT, JSON or ZIP always stays free.</p>
-<p>Flyz Chat Vault is an independent tool. It is not made, affiliated with or endorsed by OpenAI, Anthropic or Google.</p>
-<p>Something did not save the way you expected? <a href="support.html">Tell us on the help page.</a></p>
+<section id="features" class="features">
+  <div class="wrap">
+    <h2>What it does</h2>
+  </div>
+
+  <div class="feature feature--archive wrap">
+    <div class="feature__text">
+      <h3>Your own archive</h3>
+      <p>Every saved chat lands in one place in your browser, with its title, source and date. Pin the ones you return to, and sort the rest with folders and tags.</p>
+    </div>
+    <figure class="plate plate--library">
+      <div class="frame"><span class="crop"><img class="shot" src="assets/1-library-1280x800.png" alt="The Flyz Chat Vault archive with a list of saved chats, folders and tags, and one conversation open" width="1280" height="800" loading="lazy"></span></div>
+      <p class="plate__more"><a href="assets/1-library-1280x800.png">Open the full-size screenshot<span class="sr-only"> of the archive</span></a></p>
+    </figure>
+  </div>
+
+  <div class="feature feature--ask wrap">
+    <div class="feature__text">
+      <h3>Saves only when you ask</h3>
+      <p>Open a supported conversation, click the toolbar icon, confirm once and press <strong>Save</strong>. Nothing is saved in the background and the extension has no standing access to any site.</p>
+    </div>
+    <figure class="plate plate--popup">
+      <div class="frame"><span class="crop"><img class="shot" src="assets/5-popup-1280x800.png" alt="The Flyz Chat Vault popup ready to save the open ChatGPT conversation" width="1280" height="800" loading="lazy"></span></div>
+      <p class="plate__more"><a href="assets/5-popup-1280x800.png">Open the full-size screenshot<span class="sr-only"> of the popup</span></a></p>
+    </figure>
+  </div>
+
+  <div class="feature feature--find spread spread--a wrap">
+    <h3>Find it again</h3>
+    <p class="spread__lede">Search every saved message. Use exact phrases, OR, exclusions, and filters for tags, folders and titles.</p>
+
+    <div class="demo demo--search" id="search-demo">
+      <div class="demo__controls needs-js">
+        <p class="demo__label" id="search-label">Search your chats</p>
+        <div class="chips" role="group" aria-labelledby="search-label">
+          <button type="button" class="chip" aria-pressed="false" data-query="lisbon" data-note="One word.">lisbon</button>
+          <button type="button" class="chip" aria-pressed="false" data-query="&quot;training plan&quot;" data-note="Quotes: an exact phrase.">"training plan"</button>
+          <button type="button" class="chip" aria-pressed="false" data-query="tomatoes OR regex" data-note="OR: either side may match.">tomatoes OR regex</button>
+          <button type="button" class="chip" aria-pressed="false" data-query="plan -lisbon" data-note="A minus sign: leave that word out.">plan -lisbon</button>
+          <button type="button" class="chip" aria-pressed="false" data-query="tag:trips" data-note="A filter: this tag only.">tag:trips</button>
+          <button type="button" class="chip" aria-pressed="false" data-query="is:pinned" data-note="A filter: pinned chats only.">is:pinned</button>
+          <button type="button" class="chip chip--clear" data-clear disabled>Clear search</button>
+        </div>
+      </div>
+      <ul class="chatlist" aria-label="Five example conversations, narrowed by the search chosen above" aria-describedby="search-status">
+        <li class="chat" data-pinned="true">
+          <p class="chat__name"><span class="e-out sr-only" hidden>Not a match: </span><span class="e-pin" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span><span class="sr-only">Pinned: </span><span class="e-title">Trip plan: 4 days in Lisbon</span></p>
+          <p class="e-line">Plan 4 days in Lisbon for two, mid-range budget.</p>
+          <p class="chat__pills"><span class="pill e-source">ChatGPT</span> <span class="pill pill--folder e-folder">Travel</span> <span class="pill e-tag">#portugal</span> <span class="pill e-tag">#trips</span></p>
+        </li>
+        <li class="chat">
+          <p class="chat__name"><span class="e-out sr-only" hidden>Not a match: </span><span class="e-title">Balcony tomatoes not fruiting</span></p>
+          <p class="e-line">My balcony tomatoes flower but no fruit. Why?</p>
+          <p class="chat__pills"><span class="pill e-source">ChatGPT</span></p>
+        </li>
+        <li class="chat">
+          <p class="chat__name"><span class="e-out sr-only" hidden>Not a match: </span><span class="e-title">Regex for ISO dates</span></p>
+          <p class="e-line">Regex to match YYYY-MM-DD dates?</p>
+          <p class="chat__pills"><span class="pill e-source">ChatGPT</span></p>
+        </li>
+        <li class="chat">
+          <p class="chat__name"><span class="e-out sr-only" hidden>Not a match: </span><span class="e-title">10k training plan, 8 weeks</span></p>
+          <p class="e-line">I can run 5k. Plan to a 10k in 8 weeks, 3 runs a week.</p>
+          <p class="chat__pills"><span class="pill e-source">ChatGPT</span></p>
+        </li>
+        <li class="chat">
+          <p class="chat__name"><span class="e-out sr-only" hidden>Not a match: </span><span class="e-title">Investor update — Q3 draft</span></p>
+          <p class="e-line">Draft a short Q3 investor update.</p>
+          <p class="chat__pills"><span class="pill e-source">ChatGPT</span> <span class="pill pill--folder e-folder">Work</span> <span class="pill e-tag">#writing</span></p>
+        </li>
+      </ul>
+      <p class="demo__status" id="search-status" role="status"><span class="demo__count">5 of 5 conversations</span> <span class="demo__note"></span></p>
+      <p class="demo__caption">An illustration of search, not the extension. The chats shown are fictional.</p>
+    </div>
+
+    <figure class="plate plate--search">
+      <div class="frame"><span class="crop"><img class="shot" src="assets/2-search-1280x800.png" alt="Search results for a word across saved chats, with the matching message shown" width="1280" height="800" loading="lazy"></span></div>
+      <p class="plate__more"><a href="assets/2-search-1280x800.png">Open the full-size screenshot<span class="sr-only"> of search</span></a></p>
+    </figure>
+  </div>
+
+  <div class="feature feature--changed spread spread--b wrap">
+    <h3>See what changed</h3>
+    <p class="spread__lede">Save the same chat again later and the earlier copy is kept. Compare two saves to see which messages were added, removed or edited.</p>
+
+    <div class="demo demo--compare" id="compare-demo" data-view="compare">
+      <div class="demo__controls needs-js">
+        <div class="seg" role="group" aria-label="Which save to show">
+          <button type="button" class="seg__btn" aria-pressed="false" data-view="first">First save</button>
+          <button type="button" class="seg__btn" aria-pressed="false" data-view="second">Second save</button>
+          <button type="button" class="seg__btn" aria-pressed="true" data-view="compare">Compare</button>
+        </div>
+      </div>
+      <div class="thread card">
+        <p class="chat-title" id="thread-title">Trip plan: 4 days in Lisbon</p>
+        <ol class="thread__list" aria-labelledby="thread-title" aria-describedby="compare-status">
+          <li class="rec rec--user"><span class="rec__role">user</span> <span class="rec__text">Plan 4 days in Lisbon for two, mid-range budget. We like food, views and walking.</span></li>
+          <li class="rec rec--bot"><span class="rec__role">assistant</span> <span class="rec__text">Day 1 — Alfama and the castle…</span></li>
+          <li class="rec rec--user rec--new"><span class="rec__role">user</span> <span class="rec__new">new</span> <span class="rec__text">Swap Sintra for something less crowded and add a fado evening.</span></li>
+          <li class="rec rec--bot rec--new"><span class="rec__role">assistant</span> <span class="rec__new">new</span> <span class="rec__text">Day 3 — Cascais coast instead of Sintra…</span></li>
+        </ol>
+      </div>
+      <p class="demo__status" id="compare-status" role="status">First save, Dec 03, 2026: 2 records. Second save, Dec 03, 2026: 4 records.<span class="sr-only"> Compared: 2 new records, 0 changed, 0 missing, 2 unchanged.</span></p>
+      <ul class="tally" aria-hidden="true">
+        <li class="pill pill--mint"><b>2</b> new records</li>
+        <li class="pill pill--plain"><b>0</b> changed</li>
+        <li class="pill pill--coral"><b>0</b> missing</li>
+        <li class="pill pill--plain"><b>2</b> unchanged</li>
+      </ul>
+      <p class="legend"><span class="pill pill--mint">new</span> <span class="pill pill--coral">removed</span> <span class="legend__none">none here</span></p>
+      <p class="demo__caption">An illustration of comparing two saves, not the extension. The chat shown is fictional.</p>
+    </div>
+
+    <figure class="plate plate--versions">
+      <div class="frame"><span class="crop"><img class="shot" src="assets/3-versions-1280x800.png" alt="A comparison of two saved versions of the same chat" width="1280" height="800" loading="lazy"></span></div>
+      <p class="plate__more"><a href="assets/3-versions-1280x800.png">Open the full-size screenshot<span class="sr-only"> of the comparison</span></a></p>
+    </figure>
+  </div>
+
+  <div class="feature feature--export wrap">
+    <h3>Export your way</h3>
+    <p class="feature__lede">Markdown, Obsidian note, HTML with images, CSV, text, JSON, DOCX, PDF, image or a full ZIP archive. Password-protected <code>.fvault</code> backups move your whole archive to another browser.</p>
+    <figure class="plate plate--export">
+      <div class="frame"><span class="crop"><img class="shot" src="assets/4-export-1280x800.png" alt="The export menu listing the available formats" width="1280" height="800" loading="lazy"></span></div>
+      <p class="plate__more"><a href="assets/4-export-1280x800.png">Open the full-size screenshot<span class="sr-only"> of the export menu</span></a></p>
+    </figure>
+  </div>
 </section>
+
+<section id="privacy" class="fine">
+  <div class="fine__panel wrap">
+    <div class="fine__page">
+      <h2>Privacy</h2>
+      <p>Saved chats are stored in your browser. Flyz Chat Vault has no server, no account and no analytics. While saving, it reads the conversation from the provider's own site using the session already open in that tab; nothing is sent to us. Device encryption is optional.</p>
+      <p><a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <div class="fine__page fine__page--limits">
+      <h2>Known limits</h2>
+      <ul class="list">
+        <li>Gemini support is partial: only the part of the chat loaded on the page is saved.</li>
+        <li>Providers can change their sites at any time, and a save may miss messages, edits or images. Each save shows what it found.</li>
+        <li>Chrome on desktop only for now.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="access">
+  <div class="wrap access__grid">
+    <h2>Free early access</h2>
+    <div class="access__body">
+      <p>Every feature works for free during early access. Some are marked PRO; from version 1.1 they become part of a one-time Pro license, and early-access users get the founder price. Viewing, searching, backing up, deleting and exporting your saved chats to Markdown, TXT, JSON or ZIP always stays free.</p>
+      <p class="aside">Flyz Chat Vault is an independent tool. It is not made, affiliated with or endorsed by OpenAI, Anthropic or Google.</p>
+      <p>Something did not save the way you expected? <a href="support.html">Tell us on the help page.</a></p>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer class="wrap foot"><span>Flyz Chat Vault · early access · v1.0.0</span><div><a href="privacy.html">Privacy</a><a href="support.html">Support</a></div></footer></body></html>
+
+<footer class="foot">
+  <div class="wrap foot__row"><span>Flyz Chat Vault · early access · v1.0.0</span><div class="foot__links"><a href="privacy.html">Privacy</a><a href="support.html">Support</a></div></div>
+</footer>
+</body>
+</html>

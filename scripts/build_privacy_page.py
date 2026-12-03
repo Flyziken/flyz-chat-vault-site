@@ -49,13 +49,13 @@ def render(md):
 
 
 body = render(SRC.read_text(encoding='utf-8'))
-page = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy | Flyz Chat Vault</title><meta name="description" content="Privacy policy for the Flyz Chat Vault browser extension."><link rel="icon" href="assets/icon128.png"><link rel="stylesheet" href="style.css"></head>
-<body><header class="nav wrap"><a class="brand" href="index.html"><img src="assets/icon128.png" alt="" width="28" height="28">Flyz Chat Vault</a><nav aria-label="Main"><a href="index.html">Back to home</a></nav></header>
-<main class="wrap legal">
-{body}
-</main>
-<footer class="wrap foot"><span>Flyz Chat Vault · early access · v1.0.0</span><div><a href="privacy.html">Privacy</a><a href="support.html">Support</a></div></footer></body></html>
-'''
+# The page shell (header, footer, fonts, layout) lives in scripts/page_shell.html and is shared with the
+# hand-maintained website/support.html. It has four placeholders: {{TITLE}}, {{DESCRIPTION}}, {{PAGE}}, {{BODY}}.
+shell = (ROOT / 'scripts' / 'page_shell.html').read_text(encoding='utf-8')
+page = (shell.replace('{{TITLE}}', 'Privacy | Flyz Chat Vault')
+        .replace('{{DESCRIPTION}}', 'Privacy policy for the Flyz Chat Vault browser extension.')
+        .replace('{{PAGE}}', 'privacy')
+        .replace('{{BODY}}', body))
+assert '{{' not in page, 'unfilled placeholder in scripts/page_shell.html'
 OUT.write_text(page, encoding='utf-8', newline='\n')
 print('PRIVACY_PAGE_OK', OUT, len(page))
