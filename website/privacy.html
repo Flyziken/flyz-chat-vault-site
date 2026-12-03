@@ -1,8 +1,25 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy | Flyz Chat Vault</title><meta name="description" content="Privacy policy for the Flyz Chat Vault browser extension."><link rel="icon" href="assets/icon128.png"><link rel="stylesheet" href="style.css"></head>
-<body><header class="nav wrap"><a class="brand" href="index.html"><img src="assets/icon128.png" alt="" width="28" height="28">Flyz Chat Vault</a><nav aria-label="Main"><a href="index.html">Back to home</a></nav></header>
-<main class="wrap legal">
-<h1>Flyz Chat Vault — Privacy Policy</h1>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy | Flyz Chat Vault</title>
+<meta name="description" content="Privacy policy for the Flyz Chat Vault browser extension.">
+<link rel="icon" href="assets/icon128.png">
+<link rel="preload" href="assets/fonts-friendly/Nunito-normal-200-1000-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts-friendly/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="doc doc--privacy">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="brand" href="index.html"><img src="assets/icon128.png" alt="" width="28" height="28">Flyz Chat Vault</a>
+  <nav aria-label="Main"><a href="index.html#why">Why</a><a href="index.html">Back to home</a></nav>
+</header>
+
+<div class="doc__sheet">
+  <main id="main" class="legal"><h1>Flyz Chat Vault — Privacy Policy</h1>
 <p><strong>Effective date: December 3, 2026</strong> (applies to version 1.0.0; previous version November 23, 2026)</p>
 <p>Flyz Chat Vault is a browser extension that lets you save, search, and export copies of conversations from supported ChatGPT, Claude and Gemini web pages. The product's sole purpose is to create and manage a <strong>user-controlled, local conversation archive</strong>.</p>
 <h2>What information is accessed</h2>
@@ -33,6 +50,11 @@
 <p>Flyz Chat Vault yalnızca kullanıcı açıkça izin verip <strong>konuşmayı kaydet</strong> düğmesine bastığında desteklenen ChatGPT/Claude/Gemini sayfasındaki okunabilir konuşma içeriğini ve erişilebilir görselleri okur. İçerik tarayıcının yerel IndexedDB deposunda tutulur; Flyz'e ait sunuculara gönderilmez. Hizmet sağlayıcıların kendi sunucularına, mevcut oturum aracılığıyla okuma istekleri yapılabilir.</p>
 <p>Cihazdaki şifreleme isteğe bağlıdır ve varsayılan olarak kapalıdır. Şifresiz ZIP/JSON/PDF dışa aktarımları hassas veri içerebilir. Kayıtlar kullanıcı tarafından silinebilir; SSD'nin daha önce boşaltılmış bloklarının güvenli silindiği garanti edilmez. Kaynak sohbetlerin eksiksiz yakalandığı garanti edilmez. Veriler reklam, üçüncü taraf satış veya model eğitimi için kullanılmaz. İlgili ayrıntılar yukarıdaki İngilizce politikada yer alır.</p>
 <h2>Gemini-specific limitations</h2>
-<p>Gemini web support is experimental and <strong>partial DOM capture only</strong>: only messages actually loaded and visible to the user's signed-in conversation page can be collected. It cannot prove complete server-side history. The extension does not read unrelated Google account data or automatically monitor sessions. User confirmation is required. Some same-origin media loading may use the signed-in page; nothing is transmitted to a Flyz-operated service.</p>
-</main>
-<footer class="wrap foot"><span>Flyz Chat Vault · early access · v1.0.0</span><div><a href="privacy.html">Privacy</a><a href="support.html">Support</a></div></footer></body></html>
+<p>Gemini web support is experimental and <strong>partial DOM capture only</strong>: only messages actually loaded and visible to the user's signed-in conversation page can be collected. It cannot prove complete server-side history. The extension does not read unrelated Google account data or automatically monitor sessions. User confirmation is required. Some same-origin media loading may use the signed-in page; nothing is transmitted to a Flyz-operated service.</p></main>
+</div>
+
+<footer class="foot">
+  <div class="wrap foot__row"><span>Flyz Chat Vault · early access · v1.0.0</span><div class="foot__links"><a href="privacy.html">Privacy</a><a href="support.html">Support</a></div></div>
+</footer>
+</body>
+</html>
