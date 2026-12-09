@@ -4,7 +4,7 @@ This public repository contains **only** privacy, usage and support information 
 
 **Privacy policy:** [PRIVACY.md](PRIVACY.md)
 
-**Help and bug reports:** [GitHub Issues](https://github.com/FlyzDev/flyz-chat-vault-site/issues)
+**Help and bug reports:** [GitHub Issues](https://github.com/Flyziken/flyz-chat-vault-site/issues)
 
 ## What it does
 

@@ -47,7 +47,7 @@ This extension is independent and is not affiliated with or endorsed by OpenAI, 
 
 ## Policy changes and contact
 
-Material changes in data handling will be prominently disclosed to users before further collection. You can report privacy or support issues through [Flyz Chat Vault support](https://github.com/FlyzDev/flyz-chat-vault-site/issues). For security issues, avoid posting private conversation text, API tokens, screenshots of sensitive content or encrypted backup passwords to public issues.
+Material changes in data handling will be prominently disclosed to users before further collection. You can report privacy or support issues through [Flyz Chat Vault support](https://github.com/Flyziken/flyz-chat-vault-site/issues). For security issues, avoid posting private conversation text, API tokens, screenshots of sensitive content or encrypted backup passwords to public issues.
 
 ## Chrome Web Store Limited Use
 
