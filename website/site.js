@@ -227,18 +227,31 @@ if (typeof document !== 'undefined') {
           play(chat.querySelector('.msg--user'), rise, 0, 460);
           play(chat.querySelector('.msg--bot'), rise, 160, 460);
           play(limit, popIn, 320, 420);
-          /* middle: saved in your archive */
-          dip(640);
-          play(kept, underDrawing, 700, 480);
-          play(saved, popIn, 860, 380);
-          /* right: a new chat knows nothing, then the file arrives and it carries on */
-          play(other.querySelector('.msg--ask'), rise, 1140, 460);
-          play(other.querySelector('.msg--blank'), rise, 1380, 460);
-          fileArrives(other, 1900);
+          /* middle: the left arrow nudges, then the save lands in your archive */
+          nudge(routes[0], 660);
+          dip(820);
+          play(kept, underDrawing, 860, 480);
+          play(saved, popIn, 1020, 380);
+          /* right: the right arrow nudges, a new chat knows nothing, then the file arrives and it carries on */
+          nudge(routes[1], 1300);
+          play(other.querySelector('.msg--ask'), rise, 1460, 460);
+          play(other.querySelector('.msg--blank'), rise, 1700, 460);
+          fileArrives(other, 2160);
           fades.forEach(function (a) { a.cancel(); });
         }, OUT_MS);
       }
-      /* the last entrance ends at 150 + 1900 + 420 + 460 = 2930 ms: about four seconds of rest */
+      /* the last entrance ends at 150 + 2160 + 420 + 460 = 3190 ms: about 3.8 seconds of rest */
+
+      /* a small push along the arrow's own direction and back: the arrow says "now this" */
+      function across() {
+        return toCard.getBoundingClientRect().left >= fromCard.getBoundingClientRect().right - 1;
+      }
+      function nudge(route, delay) {
+        var push = across() ? 'translateX(5px)' : 'translateY(5px)';
+        return route.animate([
+          { transform: 'none', easing: GLIDE }, { transform: push, offset: 0.4, easing: GLIDE }, { transform: 'none' }
+        ], { delay: delay, duration: 420 });
+      }
 
       /* ---- the opening, once ---- */
       var HOLD = 1200;
@@ -267,26 +280,30 @@ if (typeof document !== 'undefined') {
         opened = true;
         opening = true;
         var s = placeStart();
-        var across = s.x !== 0;
-        var over = across ? 'translate(4px,0)' : 'translate(0,4px)';
+        var wide = s.x !== 0;
+        var over = wide ? 'translate(4px,0)' : 'translate(0,4px)';
         /* the new chat moves aside: a glide with a 4 px settle, never linear */
         toCard.animate([
           { transform: 'translate(' + s.x + 'px,' + s.y + 'px)', easing: GLIDE },
           { transform: over, offset: 0.82, easing: GLIDE },
           { transform: 'none' }
         ], { delay: HOLD, duration: 860, fill: 'backwards' });
-        play(vault, [{ opacity: 0, transform: 'translateY(10px) scale(.94)' }, { opacity: 1, transform: 'none' }], HOLD + 650, 560);
-        var arrowFrom = across ? 'translateX(-8px)' : 'translateY(-8px)';
-        routes.forEach(function (r, i) {
-          play(r, [{ opacity: 0, transform: arrowFrom }, { opacity: 1, transform: 'none' }], HOLD + 950 + i * 150, 420, GLIDE);
-        });
-        play(kept, underDrawing, HOLD + 1250, 480);
-        play(saved, popIn, HOLD + 1400, 380);
-        fileArrives(places[2].items[0], HOLD + 1700);
+        /* then the story in its own order, each arrow before what it leads to:
+           1. you save   2. your archive, the saved card, "Saved on your device"   3. you carry the file, and the new chat carries on */
+        var arrowFrom = wide ? 'translateX(-8px)' : 'translateY(-8px)';
+        var STEP1 = HOLD + 950;
+        var STEP2 = STEP1 + 420;
+        var STEP3 = STEP2 + 600;
+        play(routes[0], [{ opacity: 0, transform: arrowFrom }, { opacity: 1, transform: 'none' }], STEP1, 420, GLIDE);
+        play(vault, [{ opacity: 0, transform: 'translateY(10px) scale(.94)' }, { opacity: 1, transform: 'none' }], STEP2, 560);
+        play(kept, underDrawing, STEP2 + 180, 480);
+        play(saved, popIn, STEP2 + 330, 380);
+        play(routes[1], [{ opacity: 0, transform: arrowFrom }, { opacity: 1, transform: 'none' }], STEP3, 420, GLIDE);
+        fileArrives(places[2].items[0], STEP3 + 260);
         toCard.removeAttribute('style');
         waiting.forEach(function (el) { el.removeAttribute('style'); });
-        /* ends at HOLD + 1700 + 420 + 460 = 3780 ms; then the first example rests before the cycle starts */
-        window.setTimeout(function () { opening = false; schedule(); }, HOLD + 2580);
+        /* ends at STEP3 + 260 + 420 + 460 = HOLD + 3110 ms; then the first example rests before the cycle starts */
+        window.setTimeout(function () { opening = false; schedule(); }, STEP3 + 1140);
       }
 
       /* ---- when to turn: every seven seconds while the stage is on screen, and not while the
