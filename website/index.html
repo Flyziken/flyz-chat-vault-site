@@ -11,8 +11,8 @@
 <link rel="preload" href="assets/fonts-friendly/Nunito-normal-200-1000-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts-friendly/fonts.css">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js');</script>
-<script src="site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+<script>(function(d,w){var c=d.documentElement.classList;c.add('js');if(w.matchMedia&&!w.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in w&&d.documentElement.animate){c.add('hero-opening');}})(document,window);</script>
+<script src="site.js" defer onerror="document.documentElement.classList.remove('js','hero-opening')"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,8 +55,8 @@
 
       <p class="route route--save">
         <span class="route__label">you save</span>
-        <svg class="route__arrow route__arrow--h" viewBox="0 0 120 46" aria-hidden="true" focusable="false"><path class="route__dots" d="M8 36 Q60 0 102 25"/><path class="route__tip" d="M90 14 L105 27 L88 34"/></svg>
-        <svg class="route__arrow route__arrow--v" viewBox="0 0 46 64" aria-hidden="true" focusable="false"><path class="route__dots" d="M14 6 Q40 28 22 50"/><path class="route__tip" d="M10 42 L20 55 L33 45"/></svg>
+        <svg class="route__arrow route__arrow--h" viewBox="0 0 120 46" aria-hidden="true" focusable="false"><defs><marker id="tip-save-h" markerUnits="userSpaceOnUse" viewBox="-16 -16 32 32" markerWidth="32" markerHeight="32" refX="0" refY="0" orient="auto"><path class="route__tip" d="M-12 -11L0 0L-12 11"/></marker></defs><path class="route__dots" d="M8 36 Q60 0 102 25" pathLength="100" marker-end="url(#tip-save-h)"/></svg>
+        <svg class="route__arrow route__arrow--v" viewBox="0 0 46 64" aria-hidden="true" focusable="false"><defs><marker id="tip-save-v" markerUnits="userSpaceOnUse" viewBox="-16 -16 32 32" markerWidth="32" markerHeight="32" refX="0" refY="0" orient="auto"><path class="route__tip" d="M-12 -11L0 0L-12 11"/></marker></defs><path class="route__dots" d="M14 6 Q40 28 22 50" pathLength="50" marker-end="url(#tip-save-v)"/></svg>
       </p>
 
       <div class="station station--vault" role="group" aria-labelledby="station-vault">
@@ -78,8 +78,8 @@
 
       <p class="route route--carry">
         <span class="route__label">you carry the file</span>
-        <svg class="route__arrow route__arrow--h" viewBox="0 0 120 46" aria-hidden="true" focusable="false"><path class="route__dots" d="M8 36 Q60 0 102 25"/><path class="route__tip" d="M90 14 L105 27 L88 34"/></svg>
-        <svg class="route__arrow route__arrow--v" viewBox="0 0 46 64" aria-hidden="true" focusable="false"><path class="route__dots" d="M14 6 Q40 28 22 50"/><path class="route__tip" d="M10 42 L20 55 L33 45"/></svg>
+        <svg class="route__arrow route__arrow--h" viewBox="0 0 120 46" aria-hidden="true" focusable="false"><defs><marker id="tip-carry-h" markerUnits="userSpaceOnUse" viewBox="-16 -16 32 32" markerWidth="32" markerHeight="32" refX="0" refY="0" orient="auto"><path class="route__tip" d="M-12 -11L0 0L-12 11"/></marker></defs><path class="route__dots" d="M8 36 Q60 0 102 25" pathLength="100" marker-end="url(#tip-carry-h)"/></svg>
+        <svg class="route__arrow route__arrow--v" viewBox="0 0 46 64" aria-hidden="true" focusable="false"><defs><marker id="tip-carry-v" markerUnits="userSpaceOnUse" viewBox="-16 -16 32 32" markerWidth="32" markerHeight="32" refX="0" refY="0" orient="auto"><path class="route__tip" d="M-12 -11L0 0L-12 11"/></marker></defs><path class="route__dots" d="M14 6 Q40 28 22 50" pathLength="50" marker-end="url(#tip-carry-v)"/></svg>
       </p>
 
       <div class="station station--to card" role="group" aria-labelledby="station-to">

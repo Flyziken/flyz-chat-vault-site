@@ -112,14 +112,17 @@ if (typeof document !== 'undefined') {
   (function () {
     'use strict';
     var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var root = document.documentElement;
 
     function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
     /* ---------- 1. the hero: five example chats, each telling its short story in turn ----------
-       Every seven seconds the next example comes in: its chat runs into its length limit, a new chat
-       elsewhere knows nothing, the chat is saved in your archive, and with the exported file the
-       new chat carries on. Transform and opacity only, so nothing
-       around it moves. With reduced motion the first example simply stays. */
+       Once, when the stage first comes into view, an opening shows the situation without the
+       product: the long chat and a new chat that knows nothing stand side by side; the new chat
+       moves aside, your archive comes in between, and with the exported file the new chat carries on.
+       After that, every seven seconds the next example tells the same story, left to middle to right.
+       Transform and opacity only, on the final layout, so nothing around it moves.
+       With reduced motion (or without script) the finished first example simply stays. */
     function handoff() {
       var fig = document.getElementById('handoff');
       if (!fig) { return; }
@@ -129,8 +132,13 @@ if (typeof document !== 'undefined') {
         about.textContent = 'One example conversation is shown: a health diary. The chat hits its length limit, and a new chat in another assistant does not know the earlier conversation. Saved in your archive and exported as a file, it carries on there.';
         return;
       }
-      if (!fig.animate) { return; }
+      if (!fig.animate) { root.classList.remove('hero-opening'); return; }
 
+      var stations = fig.querySelector('.handoff__stations');
+      var fromCard = fig.querySelector('.station--from');
+      var toCard = fig.querySelector('.station--to');
+      var vault = fig.querySelector('.station--vault');
+      var routes = [fig.querySelector('.route--save'), fig.querySelector('.route--carry')];
       var kept = fig.querySelector('.kept');
       var limit = fig.querySelector('.limit .pill');
       var saved = fig.querySelector('.saved .pill');
@@ -177,61 +185,118 @@ if (typeof document !== 'undefined') {
         });
       }
 
-      /* ---- the story of one example (times in ms) ---- */
-      var SPRING = 'cubic-bezier(.34,1.56,.64,1)';
-      var OUT_MS = 150;
+      /* ---- one easing family: ease-out curves, never linear. GLIDE for opacity and for moves
+         over 10 px; SETTLE (the site's spring) only for moves of 10 px or less and small scales,
+         where its overshoot stays around 1 px ---- */
+      var GLIDE = 'cubic-bezier(.22,1,.36,1)';
+      var SETTLE = 'cubic-bezier(.34,1.56,.64,1)';
       function play(el, frames, delay, duration, easing) {
-        return el.animate(frames, { delay: delay, duration: duration, easing: easing || SPRING, fill: 'backwards' });
+        return el.animate(frames, { delay: delay, duration: duration, easing: easing || SETTLE, fill: 'backwards' });
       }
       var rise = [{ opacity: 0, transform: 'translateY(8px) scale(.96)' }, { opacity: 1, transform: 'none' }];
       var popIn = [{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none' }];
       var fadeIn = [{ opacity: 0 }, { opacity: 1 }];
-      var outgoing = [];
-      function leaving() {
-        return [places[0].items[current], places[2].items[current], kept, saved, limit];
+      var underDrawing = [{ opacity: 0, transform: 'translateY(-10px) scale(.96)' }, { opacity: 1, transform: 'none' }];
+      var slideIn = [{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }];
+      function dip(delay) {
+        return doc.animate([
+          { transform: 'none', easing: GLIDE }, { transform: 'translateY(5px)', offset: 0.35, easing: GLIDE },
+          { transform: 'translateY(-2px)', offset: 0.7, easing: GLIDE }, { transform: 'none' }
+        ], { delay: delay, duration: 460 });
       }
+      function rightEnd(item) { return [item.querySelector('.attach'), item.querySelector('.msg--carry'), item.querySelector('.msg--pickup')]; }
+      function fileArrives(item, at) {
+        play(item.querySelector('.pill--file'), slideIn, at, 520, GLIDE);
+        play(item.querySelector('.msg--carry'), rise, at + 180, 440);
+        play(item.querySelector('.msg--pickup'), rise, at + 420, 460);
+      }
+
+      /* ---- the cycle: left, then middle, then right (times after the swap, in ms) ---- */
+      var OUT_MS = 150;
       function enter(n) {
-        var fades = leaving().map(function (el) {
-          return el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OUT_MS, easing: 'ease-in', fill: 'forwards' });
+        var leaving = [places[0].items[current], places[2].items[current], kept, saved, limit];
+        var fades = leaving.map(function (el) {
+          return el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OUT_MS, easing: GLIDE, fill: 'forwards' });
         });
-        outgoing = fades;
         window.setTimeout(function () {
           swapTo(n);
           var chat = places[0].items[n];
           var other = places[2].items[n];
-          /* 1. the long chat runs into its limit */
-          play(chat.querySelector('.chat-title'), fadeIn, 0, 220, 'ease-out');
+          /* left: the long chat runs into its limit */
+          play(chat.querySelector('.chat-title'), fadeIn, 0, 240, GLIDE);
           play(chat.querySelector('.msg--user'), rise, 0, 460);
-          play(chat.querySelector('.msg--bot'), rise, 180, 460);
-          play(limit, popIn, 360, 420);
-          /* 2. a new chat elsewhere knows nothing */
-          play(other.querySelector('.msg--ask'), rise, 600, 460);
-          play(other.querySelector('.msg--blank'), rise, 850, 460);
-          /* 3. saved in your archive */
-          doc.animate([
-            { transform: 'none' }, { transform: 'translateY(5px)', offset: 0.35 },
-            { transform: 'translateY(-2px)', offset: 0.7 }, { transform: 'none' }
-          ], { delay: 1450, duration: 440, easing: 'ease-in-out' });
-          play(kept, [{ opacity: 0, transform: 'translateY(-12px) scale(.96)' }, { opacity: 1, transform: 'none' }], 1500, 480);
-          play(saved, popIn, 1650, 380);
-          /* 4. the file arrives and the conversation carries on */
-          play(other.querySelector('.pill--file'), [{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }], 2150, 480);
-          play(other.querySelector('.msg--carry'), rise, 2300, 440);
-          play(other.querySelector('.msg--pickup'), rise, 2550, 460);
+          play(chat.querySelector('.msg--bot'), rise, 160, 460);
+          play(limit, popIn, 320, 420);
+          /* middle: saved in your archive */
+          dip(640);
+          play(kept, underDrawing, 700, 480);
+          play(saved, popIn, 860, 380);
+          /* right: a new chat knows nothing, then the file arrives and it carries on */
+          play(other.querySelector('.msg--ask'), rise, 1140, 460);
+          play(other.querySelector('.msg--blank'), rise, 1380, 460);
+          fileArrives(other, 1900);
           fades.forEach(function (a) { a.cancel(); });
-          outgoing = [];
         }, OUT_MS);
       }
-      /* the last entrance ends at OUT_MS + 2550 + 460 = 3160 ms; the example then rests until the next turn */
+      /* the last entrance ends at 150 + 1900 + 420 + 460 = 2930 ms: about four seconds of rest */
+
+      /* ---- the opening, once ---- */
+      var HOLD = 1200;
+      var opened = false;
+      var opening = false;
+      function startShift() {
+        toCard.style.transform = '';
+        var a = fromCard.getBoundingClientRect();
+        var b = toCard.getBoundingClientRect();
+        var gap = 24;
+        if (b.left >= a.right - 1) { return { x: Math.round(a.right + gap - b.left), y: 0 }; }
+        return { x: 0, y: Math.round(a.bottom + gap - b.top) };
+      }
+      var waiting = [vault, routes[0], routes[1], kept, saved].concat(rightEnd(places[2].items[0]));
+      function placeStart() {
+        var s = startShift();
+        toCard.style.transform = 'translate(' + s.x + 'px,' + s.y + 'px)';
+        waiting.forEach(function (el) { el.style.opacity = '0'; });
+        return s;
+      }
+      placeStart();
+      root.classList.remove('hero-opening');
+      window.addEventListener('resize', function () { if (!opened) { placeStart(); } });
+
+      function open() {
+        opened = true;
+        opening = true;
+        var s = placeStart();
+        var across = s.x !== 0;
+        var over = across ? 'translate(4px,0)' : 'translate(0,4px)';
+        /* the new chat moves aside: a glide with a 4 px settle, never linear */
+        toCard.animate([
+          { transform: 'translate(' + s.x + 'px,' + s.y + 'px)', easing: GLIDE },
+          { transform: over, offset: 0.82, easing: GLIDE },
+          { transform: 'none' }
+        ], { delay: HOLD, duration: 860, fill: 'backwards' });
+        play(vault, [{ opacity: 0, transform: 'translateY(10px) scale(.94)' }, { opacity: 1, transform: 'none' }], HOLD + 650, 560);
+        var arrowFrom = across ? 'translateX(-8px)' : 'translateY(-8px)';
+        routes.forEach(function (r, i) {
+          play(r, [{ opacity: 0, transform: arrowFrom }, { opacity: 1, transform: 'none' }], HOLD + 950 + i * 150, 420, GLIDE);
+        });
+        play(kept, underDrawing, HOLD + 1250, 480);
+        play(saved, popIn, HOLD + 1400, 380);
+        fileArrives(places[2].items[0], HOLD + 1700);
+        toCard.removeAttribute('style');
+        waiting.forEach(function (el) { el.removeAttribute('style'); });
+        /* ends at HOLD + 1700 + 420 + 460 = 3780 ms; then the first example rests before the cycle starts */
+        window.setTimeout(function () { opening = false; schedule(); }, HOLD + 2580);
+      }
 
       /* ---- when to turn: every seven seconds while the stage is on screen, and not while the
          pointer is on it, keyboard focus is in it, or the visitor paused it ---- */
       var pointerIn = false;
       var keysIn = false;
       var held = false;
-      var inView = !('IntersectionObserver' in window);
+      var inView = false;
       var timer = null;
-      function canTurn() { return !held && !pointerIn && !keysIn && inView && !document.hidden; }
+      function canTurn() { return opened && !opening && !held && !pointerIn && !keysIn && inView && !document.hidden; }
       function schedule() {
         window.clearTimeout(timer);
         timer = canTurn() ? window.setTimeout(turn, HANDOFF_TURN_MS) : null;
@@ -264,13 +329,18 @@ if (typeof document !== 'undefined') {
         if (!e.relatedTarget || !fig.contains(e.relatedTarget)) { keysIn = false; schedule(); }
       });
       document.addEventListener('visibilitychange', schedule);
-      if (!inView) {
-        new IntersectionObserver(function (entries) {
-          inView = entries[entries.length - 1].isIntersecting;
-          schedule();
-        }).observe(fig.querySelector('.handoff__stations'));
-      }
-      schedule();
+
+      /* the opening starts once at least half of the stage (or half the screen, when the stage is
+         taller than the screen) is in view */
+      var steps = [];
+      for (var k = 0; k <= 20; k += 1) { steps.push(k / 20); }
+      new IntersectionObserver(function (entries) {
+        var e = entries[entries.length - 1];
+        inView = e.isIntersecting;
+        var enough = e.intersectionRect.height >= 0.5 * Math.min(e.boundingClientRect.height, window.innerHeight);
+        if (!opened && enough) { open(); }
+        schedule();
+      }, { threshold: steps }).observe(stations);
     }
 
     /* ---------- 2. search your chats ---------- */
@@ -425,6 +495,9 @@ if (typeof document !== 'undefined') {
         handoff();
       } catch (err) {
         /* whatever went wrong, the page keeps its readable state: the first example, standing still */
+        root.classList.remove('hero-opening');
+        var fig = document.getElementById('handoff');
+        if (fig) { each(fig.querySelectorAll('[style]'), function (el) { el.removeAttribute('style'); }); }
       }
     }
 
