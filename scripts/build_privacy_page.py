@@ -50,10 +50,11 @@ def render(md):
 
 body = render(SRC.read_text(encoding='utf-8'))
 # The page shell (header, footer, fonts, layout) lives in scripts/page_shell.html and is shared with the
-# hand-maintained website/support.html. It has four placeholders: {{TITLE}}, {{DESCRIPTION}}, {{PAGE}}, {{BODY}}.
+# hand-maintained website/support.html. Its placeholders are {{TITLE}}, {{DESCRIPTION}}, {{CANONICAL}}, {{PAGE}}, {{BODY}}.
 shell = (ROOT / 'scripts' / 'page_shell.html').read_text(encoding='utf-8')
-page = (shell.replace('{{TITLE}}', 'Privacy | Flyz Chat Vault')
-        .replace('{{DESCRIPTION}}', 'Privacy policy for the Flyz Chat Vault browser extension.')
+page = (shell.replace('{{TITLE}}', 'Privacy | AI Chat Exporter')
+        .replace('{{DESCRIPTION}}', 'Privacy policy for the AI Chat Exporter browser extension.')
+        .replace('{{CANONICAL}}', 'https://chatexporter.flyz.dev/privacy')
         .replace('{{PAGE}}', 'privacy')
         .replace('{{BODY}}', body))
 assert '{{' not in page, 'unfilled placeholder in scripts/page_shell.html'

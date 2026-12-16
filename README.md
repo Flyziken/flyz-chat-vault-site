@@ -1,6 +1,6 @@
-# Flyz Chat Vault — public support and privacy
+# AI Chat Exporter — public support and privacy
 
-This public repository contains **only** privacy, usage and support information for the Flyz Chat Vault browser extension. The extension's development repository is separate and may be private. This project is independent of OpenAI, Anthropic, ChatGPT and Claude.
+This public repository contains **only** privacy, usage and support information for the AI Chat Exporter browser extension. The extension's development repository is separate and may be private. This project is independent of OpenAI, Anthropic, ChatGPT and Claude.
 
 **Privacy policy:** [PRIVACY.md](PRIVACY.md)
 
@@ -8,7 +8,7 @@ This public repository contains **only** privacy, usage and support information 
 
 ## What it does
 
-Flyz Chat Vault lets you manually capture supported ChatGPT, Claude and Gemini conversations into your browser's own storage, search the saved records, and download archives. It does not automatically copy browsing sessions or upload conversations to a Flyz-operated server. At-rest encryption is optional.
+AI Chat Exporter lets you manually capture supported ChatGPT, Claude and Gemini conversations into your browser's own storage, search the saved records, and download archives. It does not automatically copy browsing sessions or upload conversations to a Flyz-operated server. At-rest encryption is optional.
 
 ## Support checklist
 

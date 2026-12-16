@@ -1,8 +1,8 @@
-# Flyz Chat Vault — Privacy Policy
+# AI Chat Exporter — Privacy Policy
 
 **Effective date: December 3, 2026** (applies to version 1.0.0; previous version November 23, 2026)
 
-Flyz Chat Vault is a browser extension that lets you save, search, and export copies of conversations from supported ChatGPT, Claude and Gemini web pages. The product's sole purpose is to create and manage a **user-controlled, local conversation archive**.
+AI Chat Exporter is a browser extension that lets you save, search, and export copies of conversations from supported ChatGPT, Claude and Gemini web pages. The product's sole purpose is to create and manage a **user-controlled, local conversation archive**.
 
 ## What information is accessed
 
@@ -12,7 +12,7 @@ The extension **does not run an automatic background collector** or watch your b
 
 ## Where information is processed and stored
 
-Captured conversations and imported files are stored in your **browser profile's local IndexedDB**. Flyz Chat Vault does not operate an analytics endpoint, remote backup service, account server, or advertisement tracker and **does not send your chats, attachments, or passwords to Flyz-controlled servers**.
+Captured conversations and imported files are stored in your **browser profile's local IndexedDB**. AI Chat Exporter does not operate an analytics endpoint, remote backup service, account server, or advertisement tracker and **does not send your chats, attachments, or passwords to Flyz-controlled servers**.
 
 During user-initiated capture, the extension may make **read-only HTTPS requests to the first-party ChatGPT, Claude or Gemini service origin** using the session that is already signed in in that tab. These requests are handled by the respective service provider, under its own terms and privacy policy. Requests are not forwarded to Flyz.
 
@@ -47,7 +47,7 @@ This extension is independent and is not affiliated with or endorsed by OpenAI, 
 
 ## Policy changes and contact
 
-Material changes in data handling will be prominently disclosed to users before further collection. You can report privacy or support issues through [Flyz Chat Vault support](https://github.com/FlyzDev/flyz-chat-vault-site/issues). For security issues, avoid posting private conversation text, API tokens, screenshots of sensitive content or encrypted backup passwords to public issues.
+Material changes in data handling will be prominently disclosed to users before further collection. You can report privacy or support issues through [AI Chat Exporter support](https://github.com/FlyzDev/flyz-chat-vault-site/issues). For security issues, avoid posting private conversation text, API tokens, screenshots of sensitive content or encrypted backup passwords to public issues.
 
 ## Chrome Web Store Limited Use
 
@@ -57,7 +57,7 @@ Information accessed through browser extension APIs is used only to provide the 
 
 # Gizlilik politikası (Türkçe özet)
 
-Flyz Chat Vault yalnızca kullanıcı açıkça izin verip **konuşmayı kaydet** düğmesine bastığında desteklenen ChatGPT/Claude/Gemini sayfasındaki okunabilir konuşma içeriğini ve erişilebilir görselleri okur. İçerik tarayıcının yerel IndexedDB deposunda tutulur; Flyz'e ait sunuculara gönderilmez. Hizmet sağlayıcıların kendi sunucularına, mevcut oturum aracılığıyla okuma istekleri yapılabilir.
+AI Chat Exporter yalnızca kullanıcı açıkça izin verip **konuşmayı kaydet** düğmesine bastığında desteklenen ChatGPT/Claude/Gemini sayfasındaki okunabilir konuşma içeriğini ve erişilebilir görselleri okur. İçerik tarayıcının yerel IndexedDB deposunda tutulur; Flyz'e ait sunuculara gönderilmez. Hizmet sağlayıcıların kendi sunucularına, mevcut oturum aracılığıyla okuma istekleri yapılabilir.
 
 Cihazdaki şifreleme isteğe bağlıdır ve varsayılan olarak kapalıdır. Şifresiz ZIP/JSON/PDF dışa aktarımları hassas veri içerebilir. Kayıtlar kullanıcı tarafından silinebilir; SSD'nin daha önce boşaltılmış bloklarının güvenli silindiği garanti edilmez. Kaynak sohbetlerin eksiksiz yakalandığı garanti edilmez. Veriler reklam, üçüncü taraf satış veya model eğitimi için kullanılmaz. İlgili ayrıntılar yukarıdaki İngilizce politikada yer alır.
 

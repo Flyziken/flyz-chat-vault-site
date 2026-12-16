@@ -1,4 +1,4 @@
-# Flyz Chat Vault
+# AI Chat Exporter
 
 > Public support and privacy documentation for a browser extension that manually captures supported ChatGPT, Claude and experimental Gemini conversations into browser storage for local search and archive export.
 
