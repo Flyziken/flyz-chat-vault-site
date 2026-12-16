@@ -145,7 +145,14 @@ html:not(.js) .needs-js{display:none}
 .route__arrow--h{display:none}
 .route__arrow--v{width:38px;height:auto}
 .route__arrow path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.route__dots{stroke-dasharray:.1 11.4}
+/* one dotted path, with its head on the end point along the end tangent (an SVG marker).
+   With pathLength 100 (or 50) each pattern below runs the length of the path exactly once:
+   evenly spaced dots, then one longer gap so the last dot stops short of the head's open end */
+.route__arrow--h .route__dots{stroke-dasharray:.1 9.9 .1 9.9 .1 9.9 .1 9.9 .1 9.9 .1 9.9 .1 9.9 .1 9.9 .1 19.9}
+.route__arrow--v .route__dots{stroke-dasharray:.1 8.57 .1 8.57 .1 8.57 .1 23.9}
+.route__arrow marker{overflow:visible}
+/* until the opening has placed everything, the middle and the right-hand card wait unseen */
+.hero-opening .handoff .route,.hero-opening .handoff .station--vault,.hero-opening .handoff .station--to{opacity:0}
 
 @keyframes pop{
   from{transform:scale(.85);opacity:0}
