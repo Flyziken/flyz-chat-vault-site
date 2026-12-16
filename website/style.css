@@ -205,6 +205,13 @@ html:not(.js) .needs-js{display:none}
 .feature__text h3,.feature--export h3{margin-bottom:.45em}
 .feature__text p,.feature__lede{max-width:32em;margin-bottom:1.3em}
 .plate{min-width:0}
+/* the popup is small: shown at its own size (348 css px from a 2x capture), never stretched */
+.frame--popup{width:fit-content;max-width:100%}
+.frame--popup img{width:348px;max-width:100%;border-radius:16px}
+@media (min-width:760px){
+  .feature--ask{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(36px,5vw,72px);align-items:center}
+  .feature--ask .plate{order:-1}
+}
 .crop{display:block;position:relative;overflow:hidden;aspect-ratio:var(--cw,1280) / var(--ch,800);border-radius:16px;background:#f5f6f8}
 .crop img{position:absolute;max-width:none;height:auto;width:calc(128000% / var(--cw,1280));left:calc(var(--cx,0) * -100% / var(--cw,1280));top:calc(var(--cy,0) * -100% / var(--ch,800))}
 .plate__more{margin:10px 0 0 10px;font-size:.9375rem;line-height:1.4}
@@ -343,10 +350,13 @@ html:not(.js) .needs-js{display:none}
 @media (max-width:640px){
   .pitch{width:94%}
   .top nav a,.foot a{padding-inline:13px}
-  .plate--library{--cx:0;--cy:62;--cw:300;--ch:400}
+  .plate--library{--cx:0;--cy:280;--cw:300;--ch:380}
   .plate--search{--cx:0;--cy:62;--cw:300;--ch:306}
-  .plate--versions{--cx:343;--cy:8;--cw:400;--ch:330}
-  .plate--export{--cx:932;--cy:390;--cw:292;--ch:330}
+  .plate--versions{--cx:343;--cy:285;--cw:445;--ch:300}
+  .plate--export{--cx:840;--cy:690;--cw:400;--ch:110}
+  /* a crop is never shown wider than its own pixels */
+  .plate .frame:not(.frame--popup){width:fit-content;max-width:100%}
+  .plate .crop{width:calc(var(--cw) * 1px);max-width:100%}
 }
 
 @media (max-width:379px){
@@ -391,10 +401,8 @@ html:not(.js) .needs-js{display:none}
 }
 
 @media (min-width:1180px){
-  .feature--archive,.feature--ask{display:grid;column-gap:clamp(36px,3.6vw,52px);align-items:center}
+  .feature--archive{display:grid;column-gap:clamp(36px,3.6vw,52px);align-items:center}
   .feature--archive{grid-template-columns:minmax(0,1fr) minmax(0,2.55fr)}
-  .feature--ask{grid-template-columns:minmax(0,2.55fr) minmax(0,1fr)}
-  .feature--ask .plate{order:-1}
   .feature--export .plate{width:min(100%,1120px);margin-left:auto}
 }
 

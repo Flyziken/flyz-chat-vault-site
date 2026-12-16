@@ -520,7 +520,7 @@ if (typeof document !== 'undefined') {
       /* the comparison line is the one already written in the page, so it reads the same before and after */
       var compareLine = status.innerHTML;
       var lines = {
-        first: 'First save, Nov 12, 2026: 148 messages.',
+        first: 'First save, Nov 18, 2026: 148 messages.',
         second: 'Second save, Dec 09, 2026: 386 messages. The first save is still kept.'
       };
 
