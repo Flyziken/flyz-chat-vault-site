@@ -6,6 +6,6 @@ Support repository only; extension source is not published here. Optional at-res
 
 ## Documentation
 
-- [Usage and support](https://github.com/FlyzDev/flyz-chat-vault-site/blob/main/README.md)
-- [Privacy policy](https://github.com/FlyzDev/flyz-chat-vault-site/blob/main/PRIVACY.md)
-- [Issue tracker](https://github.com/FlyzDev/flyz-chat-vault-site/issues)
+- [Usage and support](https://github.com/Flyziken/flyz-chat-vault-site/blob/main/README.md)
+- [Privacy policy](https://github.com/Flyziken/flyz-chat-vault-site/blob/main/PRIVACY.md)
+- [Issue tracker](https://github.com/Flyziken/flyz-chat-vault-site/issues)
