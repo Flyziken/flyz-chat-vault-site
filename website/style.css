@@ -1,4 +1,4 @@
-/* Flyz Chat Vault: a friendly conversation.
+/* AI Chat Exporter: a friendly conversation.
    The product keeps chats, so the page is made of what chats are made of:
    speech bubbles, pills, round shapes. Flat colour only. */
 
@@ -54,7 +54,7 @@ html:not(.js) .needs-js{display:none}
 .pill--plain{background:var(--white)}
 .pill--folder{background:var(--sky)}
 .card{background:var(--white);border-radius:clamp(24px,2.4vw,32px)}
-.chat-title{margin:0;font-weight:800;line-height:1.3}
+.chat-title{margin:0;font-weight:800;line-height:1.3;text-wrap:balance}
 .msg{width:fit-content;max-width:88%;margin:0;padding:10px 15px 11px;border-radius:21px;font-size:.9375rem;font-weight:700;line-height:1.36}
 .msg--user{margin-left:auto;background:var(--sky);border-bottom-right-radius:var(--tail)}
 .msg--bot{background:var(--cloud);border-bottom-left-radius:var(--tail)}
@@ -83,15 +83,19 @@ html:not(.js) .needs-js{display:none}
 .button[aria-disabled="true"]{background:var(--cloud);border:2px dashed var(--cobalt);cursor:default}
 .note{font-size:1rem;font-weight:700;margin:14px 0 0}
 
-/* the handoff: a chat is saved into the vault, then carried to another assistant */
-.handoff{display:grid;gap:16px;margin-top:clamp(30px,3.2vw,44px)}
-.handoff__bar{margin:0}
-.handoff__btn{min-width:15.5rem;min-height:54px;padding:14px 30px 15px;border:0;border-radius:999px;background:var(--cobalt);color:var(--white);font-weight:800;font-size:1.0625rem;line-height:1.2;text-align:center;cursor:pointer;transition:transform .14s ease-out,background-color .14s ease-out}
-.handoff__btn:hover{background:var(--navy)}
-.handoff__btn[aria-disabled="true"]{cursor:default;background:var(--cobalt)}
-.handoff__btn:active{transform:scale(.97)}
-.handoff__btn.is-pressed,.handoff__btn[aria-disabled="true"].is-pressed{background:var(--navy);transform:scale(.95)}
-.handoff figcaption{font-size:.9375rem;line-height:1.45}
+/* the handoff: a chat is saved into your archive, then carried to another assistant */
+.handoff{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:12px;align-items:center;margin-top:clamp(30px,3.2vw,44px)}
+.handoff__stations{grid-column:1 / -1}
+.handoff figcaption{grid-column:1;font-size:.9375rem;line-height:1.45}
+/* the quiet stop button: a 32 px disc in a 44 px hit area, beside the caption */
+.handoff__pause{grid-column:2;grid-row:2;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--navy);cursor:pointer}
+.handoff__pause svg{width:32px;height:32px}
+.handoff__pause:focus-visible{outline-offset:-1px}
+.handoff__disc{fill:var(--white);transition:fill .14s ease-out}
+.handoff__pause:hover .handoff__disc{fill:var(--cloud)}
+.handoff__bars{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
+.handoff__play{fill:currentColor}
+.handoff__pause:not(.is-paused) .handoff__play,.handoff__pause.is-paused .handoff__bars{display:none}
 
 .handoff__stations{display:grid}
 .station{position:relative;min-width:0}
@@ -102,26 +106,37 @@ html:not(.js) .needs-js{display:none}
 .station .chat-title{margin-bottom:12px}
 .station .msg + .msg{margin-top:8px}
 .limit{margin:14px 0 0}
-.attach{margin:2px 0 10px;text-align:right}
+.attach{margin:6px 0 0;text-align:right}
+.station--to .ex__item{display:grid;gap:8px;align-content:start}
+.station--to .msg + .msg{margin-top:0}
+/* the new chat that knows nothing: a quieter, greyer answer */
+.msg--blank{background:#eef0f4;color:var(--quiet)}
 .pill--file{background:var(--sun);text-align:left}
 
 .station--vault{display:grid;justify-items:center;padding:4px 0}
 .station--vault .station__head{justify-content:center}
 .vault{display:grid;justify-items:center;width:min(100%,19rem)}
-.safe{position:relative;width:clamp(150px,13vw,178px);aspect-ratio:1;margin-bottom:13px;border-radius:26%;background:var(--cobalt)}
-.safe::before{content:"";position:absolute;inset:9%;border-radius:22%;background:var(--navy);opacity:.2}
-.safe__dial{position:absolute;left:19%;top:31%;width:38%;height:38%;border-radius:50%;background:var(--white);transition:transform .62s var(--spring) .42s}
-.safe__dial::before{content:"";position:absolute;left:50%;top:10%;width:13%;height:42%;margin-left:-6.5%;border-radius:99px;background:var(--navy)}
-.safe__dial::after{content:"";position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:var(--navy)}
-.safe__handle{position:absolute;right:17%;top:33%;width:9%;height:34%;border-radius:99px;background:var(--sun)}
-.safe__foot{position:absolute;bottom:-7.5%;width:20%;height:8%;border-radius:0 0 9px 9px;background:var(--navy)}
-.safe__foot--l{left:12%}
-.safe__foot--r{right:12%}
-.handoff:not([data-step="0"]) .safe__dial{transform:rotate(90deg)}
-.handoff[data-step="0"] .safe__dial{transition-delay:0s}
-.kept{position:relative;justify-self:end;display:grid;gap:1px;width:fit-content;max-width:100%;margin:-40px 0 0;padding:10px 16px 11px;background:var(--white);border-radius:22px;border-bottom-left-radius:var(--tail);text-align:left;line-height:1.3}
-.kept__title{font-weight:800;font-size:.9375rem}
+/* the archive: a chat bubble and the file that comes out of it */
+.keepsake{width:clamp(146px,12.4vw,172px);height:auto;margin:0 0 12px;overflow:visible}
+.keepsake__bubble{fill:var(--cobalt)}
+.keepsake__lines{fill:none;stroke:var(--white);stroke-width:9;stroke-linecap:round}
+.keepsake__doc{fill:var(--white);stroke:var(--navy);stroke-width:4;stroke-linejoin:round}
+.keepsake__fold{fill:var(--sun);stroke:var(--navy);stroke-width:4;stroke-linejoin:round}
+.keepsake__arrow{fill:none;stroke:var(--cobalt);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.kept{position:relative;display:grid;gap:1px;width:fit-content;max-width:100%;margin:0;padding:10px 16px 11px;background:var(--white);border-radius:22px;border-bottom-left-radius:var(--tail);text-align:left;line-height:1.3}
+.kept__title{font-weight:800;font-size:.9375rem;text-wrap:balance}
 .kept__meta{font-weight:700;font-size:.8125rem}
+.kept__meta span{display:block;white-space:nowrap}
+.kept .ex__item{display:grid;gap:1px;align-content:center}
+
+/* the five examples share one place: all are laid out in the same cell, so the
+   longest sets the size and nothing moves when they change (site.js plays the entrance) */
+.ex{display:grid}
+.ex > .ex__item{grid-area:1 / 1;min-width:0}
+.ex > .ex__item:not(.is-shown){opacity:0;visibility:hidden}
+.ex .chat-title,.kept__title,.file-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+/* file names have no spaces: they break after a hyphen, or anywhere if they must */
+.file-name{-webkit-line-clamp:3;line-clamp:3;overflow-wrap:anywhere}
 .saved{margin:10px 0 0}
 
 .route{display:flex;align-items:center;gap:10px;margin:0;padding:8px 0 8px 26px;color:var(--navy)}
@@ -131,21 +146,7 @@ html:not(.js) .needs-js{display:none}
 .route__arrow--v{width:38px;height:auto}
 .route__arrow path{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .route__dots{stroke-dasharray:.1 11.4}
-.handoff[data-step="0"] .route .route__arrow,.handoff[data-step="1"] .route--carry .route__arrow{color:var(--white)}
 
-/* what each step has not done yet (the page itself carries the finished state) */
-.handoff[data-step="0"] .kept,
-.handoff[data-step="0"] .saved,
-.handoff:not([data-step="2"]) .attach,
-.handoff:not([data-step="2"]) .msg--carry,
-.will-play .handoff .kept,
-.will-play .handoff .saved,
-.will-play .handoff .attach,
-.will-play .handoff .msg--carry,
-.is-waiting{visibility:hidden}
-.will-play .handoff .safe__dial{transform:none;transition:none}
-.will-play .handoff .route .route__arrow{color:var(--white)}
-.is-pop{animation:pop .44s var(--spring) both}
 @keyframes pop{
   from{transform:scale(.85);opacity:0}
   35%{opacity:1}
@@ -316,13 +317,17 @@ html:not(.js) .needs-js{display:none}
 
 /* ---------- by width ---------- */
 @media (max-width:640px){
-  .handoff__btn{width:100%}
   .pitch{width:94%}
   .top nav a,.foot a{padding-inline:13px}
   .plate--library{--cx:0;--cy:62;--cw:300;--ch:400}
   .plate--search{--cx:0;--cy:62;--cw:300;--ch:306}
   .plate--versions{--cx:343;--cy:8;--cw:400;--ch:330}
   .plate--export{--cx:932;--cy:390;--cw:292;--ch:330}
+}
+
+@media (max-width:379px){
+  .seg{display:flex}
+  .seg__btn{flex:1 1 auto;padding-inline:8px;font-size:.875rem}
 }
 
 @media (max-width:899px){
@@ -354,12 +359,7 @@ html:not(.js) .needs-js{display:none}
 }
 
 @media (min-width:1100px){
-  .handoff{grid-template-columns:auto minmax(0,1fr);column-gap:26px;row-gap:18px;align-items:center}
-  .handoff__bar{grid-column:1;grid-row:1}
-  .handoff figcaption{grid-column:2;grid-row:1}
-  html:not(.js) .handoff figcaption{grid-column:1 / -1}
-  .handoff__stations{grid-column:1 / -1;grid-row:2;grid-template-columns:minmax(0,1.08fr) 126px minmax(0,.84fr) 126px minmax(0,1.08fr);align-items:center}
-  .kept{margin-right:-22px}
+  .handoff__stations{grid-template-columns:minmax(0,1.08fr) 126px minmax(0,.84fr) 126px minmax(0,1.08fr);align-items:center}
   .route{flex-direction:column;gap:5px;padding:0 6px}
   .route__label{order:0}
   .route__arrow--h{display:block;width:100%;height:auto}

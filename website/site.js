@@ -1,5 +1,6 @@
-/* Flyz Chat Vault site. Three small things, all inside the page:
-   1. the hero handoff: a chat is saved into the vault, then exported and carried to another assistant;
+/* AI Chat Exporter site. Three small things, all inside the page:
+   1. the hero: five example chats take turns, each saved into your archive, then exported and
+      carried to another assistant;
    2. "Search your chats" runs a tiny real matcher over the five example rows;
    3. "See what changed" switches between two saves and their comparison.
    Nothing here talks to a network or keeps anything between visits. */
@@ -65,164 +66,211 @@ var VaultSearch = (function () {
 
 if (typeof module !== 'undefined' && module.exports) { module.exports = VaultSearch; }
 
+/* the hero's examples, shown in turn. The first one is also written in the page,
+   so it is what shows without script and with reduced motion. */
+var HANDOFF_EXAMPLES = [
+  { title: 'Health diary: symptoms and test results', range: 'Aug 12 – Dec 09, 2026', count: '512 messages',
+    user: 'Headaches again, three mornings this week. Same pattern as March?',
+    bot: 'Added. For Thursday\'s appointment, your questions so far…',
+    file: 'Health-diary-symptoms-and-test-results-chatgpt.md',
+    ask: 'Is this the same pattern as March?',
+    blank: 'I don\'t have your earlier notes. What happened in March?',
+    pickup: 'Yes, like March: three mornings in a row. For Thursday…' },
+  { title: 'Novel draft: The Salt Year', range: 'Feb 03 – Dec 09, 2026', count: '1,240 messages',
+    user: 'Chapter 23: she finally reads the letter. Keep it under two pages.',
+    bot: 'Here is the scene, picking up at the kitchen door…',
+    file: 'Novel-draft-The-Salt-Year-chatgpt.md',
+    ask: 'Continue chapter 23 from the letter.',
+    blank: 'I haven\'t seen your novel. Can you paste the chapters?',
+    pickup: 'Chapter 23, from the kitchen door: she unfolds the letter…' },
+  { title: 'Documentary script: The Last Ferry', range: 'Nov 04 – Dec 09, 2026', count: '386 messages',
+    user: 'Act two still sags after the storm. Can the harbour interview come earlier?',
+    bot: 'Draft 7, scene 14: open on the empty ticket booth…',
+    file: 'Documentary-script-The-Last-Ferry-chatgpt.md',
+    ask: 'Move the harbour interview earlier.',
+    blank: 'Which script is this? I don\'t have it.',
+    pickup: 'Scene 14 moves up: the harbour interview now opens act two…' },
+  { title: 'Master\'s thesis: methods and literature', range: 'Aug 09 – Dec 09, 2026', count: '640 messages',
+    user: 'My advisor says the sample section is thin. Her notes are below.',
+    bot: 'Then 3.2 needs the recruitment steps. A revised version…',
+    file: 'Master-s-thesis-methods-and-literature-chatgpt.md', /* the apostrophe's spelling is being confirmed: change only this line */
+    ask: 'Revise 3.2 with my advisor\'s notes.',
+    blank: 'I don\'t have your thesis or the notes.',
+    pickup: '3.2 revised: recruitment steps added, as her notes ask…' },
+  { title: 'Café plan: budget, menu, lease', range: 'Jun 10 – Dec 09, 2026', count: '455 messages',
+    user: 'The landlord wants 10% more. Does the budget still work with 28 seats?',
+    bot: 'With 28 seats you break even in month nine, if…',
+    file: 'Café-plan-budget-menu-lease-chatgpt.md',
+    ask: 'Does the budget work with 28 seats?',
+    blank: 'I don\'t know your budget. What are the numbers?',
+    pickup: 'With 28 seats and 10% more rent: break-even in month ten…' }
+];
+/* seven seconds: long enough to read the new chat's blank answer and the answer that follows the file */
+var HANDOFF_TURN_MS = 7000;
+
 if (typeof document !== 'undefined') {
   (function () {
     'use strict';
-    var root = document.documentElement;
     var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
-    /* ---------- 1. the handoff ---------- */
+    /* ---------- 1. the hero: five example chats, each telling its short story in turn ----------
+       Every seven seconds the next example comes in: its chat runs into its length limit, a new chat
+       elsewhere knows nothing, the chat is saved in your archive, and with the exported file the
+       new chat carries on. Transform and opacity only, so nothing
+       around it moves. With reduced motion the first example simply stays. */
     function handoff() {
       var fig = document.getElementById('handoff');
-      var btn = fig && fig.querySelector('.handoff__btn');
-      if (!fig || !btn) { root.classList.remove('will-play'); return; }
-
-      var status = document.getElementById('handoff-status');
-      var source = fig.querySelector('.station--from .chat-title');
-      var kept = fig.querySelector('.kept');
-      var savedPill = fig.querySelector('.saved .pill');
-      var file = fig.querySelector('.file-pill');
-      var carry = fig.querySelector('.msg--carry');
-      var vault = fig.querySelector('.station--vault');
-      var labels = ['Save the chat', 'Export as Markdown', 'Start over'];
-      var says = [
-        'Back at the start. The chat is only in ChatGPT.',
-        'Saved in your vault: Trip plan: 4 days in Lisbon, 4 records.',
-        'Exported as Trip plan - 4 days in Lisbon.md. You attach the file in the other assistant yourself.'
-      ];
-      var step = 2;
-      var busy = false;
-      var watcher = null;
-
-      function setStep(n) { step = n; fig.setAttribute('data-step', String(n)); }
-      function setButton(n, ready) {
-        btn.textContent = labels[n];
-        if (ready) { btn.removeAttribute('aria-disabled'); } else { btn.setAttribute('aria-disabled', 'true'); }
-      }
-      function press() {
-        btn.classList.add('is-pressed');
-        window.setTimeout(function () { btn.classList.remove('is-pressed'); }, 200);
-      }
-      function pop(el) {
-        el.classList.remove('is-waiting', 'is-pop');
-        el.getBoundingClientRect();
-        el.classList.add('is-pop');
-      }
-      function settle() {
-        [kept, savedPill, file, carry].forEach(function (el) { el.classList.remove('is-waiting', 'is-pop'); });
-      }
-
-      /* a short hop: the element starts where "from" is and lands in its own place.
-         It is a copy that travels; the original stays where it was. */
-      function hop(el, from, finished) {
-        var a = from.getBoundingClientRect();
-        var b = el.getBoundingClientRect();
-        var dx = Math.round(a.left - b.left);
-        var dy = Math.round(a.top - b.top);
-        if (!el.animate) { finished(); return; }
-        var done = false;
-        function end() { if (!done) { done = true; finished(); } }
-        var flight = el.animate([
-          { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.85)', opacity: 0, easing: 'cubic-bezier(.2,.7,.4,1)' },
-          { transform: 'translate(' + Math.round(dx * 0.48) + 'px,' + (Math.round(dy * 0.48) - 52) + 'px) scale(1)', opacity: 1, offset: 0.5, easing: 'cubic-bezier(.5,0,.8,.5)' },
-          { transform: 'translate(0,0) scale(1.07)', opacity: 1, offset: 0.86, easing: 'ease-out' },
-          { transform: 'translate(0,0) scale(1)', opacity: 1 }
-        ], { duration: 700 });
-        flight.onfinish = end;
-        window.setTimeout(end, 900);
-      }
-
-      function reset() {
-        settle();
-        setStep(0);
-      }
-
-      function save(moving, finished) {
-        if (!moving) { setStep(1); finished(); return; }
-        savedPill.classList.add('is-waiting');
-        setStep(1);
-        hop(kept, source, function () {
-          pop(savedPill);
-          window.setTimeout(finished, 380);
-        });
-      }
-
-      function carryOver(moving, finished) {
-        if (!moving) { setStep(2); finished(); return; }
-        carry.classList.add('is-waiting');
-        setStep(2);
-        hop(file, kept, function () {
-          pop(carry);
-          window.setTimeout(finished, 420);
-        });
-      }
-
-      function stopWatching() {
-        if (watcher) { watcher.disconnect(); watcher = null; }
-      }
-
-      btn.addEventListener('click', function () {
-        if (busy) { return; }
-        stopWatching();
-        var moving = !calm;
-        if (step === 2) {
-          reset();
-          setButton(0, true);
-          status.textContent = says[0];
-          return;
-        }
-        busy = true;
-        btn.setAttribute('aria-disabled', 'true');
-        var next = step + 1;
-        (step === 0 ? save : carryOver)(moving, function () {
-          setButton(next, true);
-          status.textContent = says[next];
-          busy = false;
-        });
-      });
-
-      /* With motion allowed, the stage waits at the start and plays once by itself
-         the first time it is properly in view; after that the button belongs to the visitor. */
-      if (calm || !root.classList.contains('will-play')) {
-        root.classList.remove('will-play');
+      if (!fig) { return; }
+      var pauseBtn = document.getElementById('handoff-pause');
+      var about = document.getElementById('handoff-about');
+      if (calm) {
+        about.textContent = 'One example conversation is shown: a health diary. The chat hits its length limit, and a new chat in another assistant does not know the earlier conversation. Saved in your archive and exported as a file, it carries on there.';
         return;
       }
-      reset();
-      setButton(0, true);
-      root.classList.remove('will-play');
+      if (!fig.animate) { return; }
 
-      function play() {
-        if (busy || step !== 0) { return; }
-        busy = true;
-        setButton(0, false);
-        window.setTimeout(function () {
-          press();
-          save(true, function () {
-            setButton(1, false);
-            window.setTimeout(function () {
-              press();
-              carryOver(true, function () {
-                setButton(2, true);
-                busy = false;
-              });
-            }, 520);
+      var kept = fig.querySelector('.kept');
+      var limit = fig.querySelector('.limit .pill');
+      var saved = fig.querySelector('.saved .pill');
+      var doc = fig.querySelector('.keepsake__file');
+
+      /* every place that names the chat holds one copy per example, stacked in the same spot */
+      var current = 0;
+      var places = [
+        { box: fig.querySelector('.station--from .ex'), fill: function (el, ex) {
+          el.querySelector('.chat-title').textContent = ex.title;
+          el.querySelector('.ex__user').textContent = ex.user;
+          el.querySelector('.ex__bot').textContent = ex.bot;
+        } },
+        { box: kept, fill: function (el, ex) {
+          el.querySelector('.kept__title').textContent = ex.title;
+          el.querySelector('.kept__range').textContent = ex.range;
+          el.querySelector('.kept__count').textContent = ex.count;
+        } },
+        { box: fig.querySelector('.station--to .ex'), fill: function (el, ex) {
+          el.querySelector('.ex__ask').textContent = ex.ask;
+          el.querySelector('.ex__blank').textContent = ex.blank;
+          el.querySelector('.file-name').textContent = ex.file;
+          el.querySelector('.ex__pickup').textContent = ex.pickup;
+        } }
+      ];
+      places.forEach(function (place) {
+        place.items = [place.box.querySelector('.ex__item')];
+        for (var i = 1; i < HANDOFF_EXAMPLES.length; i += 1) {
+          var copy = place.items[0].cloneNode(true);
+          copy.classList.remove('is-shown');
+          copy.setAttribute('aria-hidden', 'true');
+          place.fill(copy, HANDOFF_EXAMPLES[i]);
+          place.box.appendChild(copy);
+          place.items.push(copy);
+        }
+      });
+      function swapTo(n) {
+        current = n;
+        places.forEach(function (place) {
+          place.items.forEach(function (el, i) {
+            el.classList.toggle('is-shown', i === n);
+            if (i === n) { el.removeAttribute('aria-hidden'); } else { el.setAttribute('aria-hidden', 'true'); }
           });
-        }, 420);
+        });
       }
 
-      if (!('IntersectionObserver' in window)) { play(); return; }
-      /* the vault is the middle of the stage: once half of it shows, at least half the stage does */
-      watcher = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-            stopWatching();
-            play();
-          }
+      /* ---- the story of one example (times in ms) ---- */
+      var SPRING = 'cubic-bezier(.34,1.56,.64,1)';
+      var OUT_MS = 150;
+      function play(el, frames, delay, duration, easing) {
+        return el.animate(frames, { delay: delay, duration: duration, easing: easing || SPRING, fill: 'backwards' });
+      }
+      var rise = [{ opacity: 0, transform: 'translateY(8px) scale(.96)' }, { opacity: 1, transform: 'none' }];
+      var popIn = [{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none' }];
+      var fadeIn = [{ opacity: 0 }, { opacity: 1 }];
+      var outgoing = [];
+      function leaving() {
+        return [places[0].items[current], places[2].items[current], kept, saved, limit];
+      }
+      function enter(n) {
+        var fades = leaving().map(function (el) {
+          return el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OUT_MS, easing: 'ease-in', fill: 'forwards' });
         });
-      }, { threshold: [0.5, 0.75, 1] });
-      watcher.observe(vault);
+        outgoing = fades;
+        window.setTimeout(function () {
+          swapTo(n);
+          var chat = places[0].items[n];
+          var other = places[2].items[n];
+          /* 1. the long chat runs into its limit */
+          play(chat.querySelector('.chat-title'), fadeIn, 0, 220, 'ease-out');
+          play(chat.querySelector('.msg--user'), rise, 0, 460);
+          play(chat.querySelector('.msg--bot'), rise, 180, 460);
+          play(limit, popIn, 360, 420);
+          /* 2. a new chat elsewhere knows nothing */
+          play(other.querySelector('.msg--ask'), rise, 600, 460);
+          play(other.querySelector('.msg--blank'), rise, 850, 460);
+          /* 3. saved in your archive */
+          doc.animate([
+            { transform: 'none' }, { transform: 'translateY(5px)', offset: 0.35 },
+            { transform: 'translateY(-2px)', offset: 0.7 }, { transform: 'none' }
+          ], { delay: 1450, duration: 440, easing: 'ease-in-out' });
+          play(kept, [{ opacity: 0, transform: 'translateY(-12px) scale(.96)' }, { opacity: 1, transform: 'none' }], 1500, 480);
+          play(saved, popIn, 1650, 380);
+          /* 4. the file arrives and the conversation carries on */
+          play(other.querySelector('.pill--file'), [{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }], 2150, 480);
+          play(other.querySelector('.msg--carry'), rise, 2300, 440);
+          play(other.querySelector('.msg--pickup'), rise, 2550, 460);
+          fades.forEach(function (a) { a.cancel(); });
+          outgoing = [];
+        }, OUT_MS);
+      }
+      /* the last entrance ends at OUT_MS + 2550 + 460 = 3160 ms; the example then rests until the next turn */
+
+      /* ---- when to turn: every seven seconds while the stage is on screen, and not while the
+         pointer is on it, keyboard focus is in it, or the visitor paused it ---- */
+      var pointerIn = false;
+      var keysIn = false;
+      var held = false;
+      var inView = !('IntersectionObserver' in window);
+      var timer = null;
+      function canTurn() { return !held && !pointerIn && !keysIn && inView && !document.hidden; }
+      function schedule() {
+        window.clearTimeout(timer);
+        timer = canTurn() ? window.setTimeout(turn, HANDOFF_TURN_MS) : null;
+      }
+      function turn() {
+        timer = null;
+        if (!canTurn()) { return; }
+        enter((current + 1) % HANDOFF_EXAMPLES.length);
+        schedule();
+      }
+
+      pauseBtn.hidden = false;
+      pauseBtn.addEventListener('click', function () {
+        held = !held;
+        if (!held) { keysIn = false; }
+        pauseBtn.classList.toggle('is-paused', held);
+        pauseBtn.setAttribute('aria-label', held ? 'Play examples' : 'Pause examples');
+        schedule();
+      });
+      fig.addEventListener('pointerenter', function () { pointerIn = true; schedule(); });
+      fig.addEventListener('pointerleave', function () { pointerIn = false; schedule(); });
+      /* keyboard focus only (a mouse click leaves no focus ring). Pressing "Play examples" is a
+         clear wish to see it move, so it starts again at once even with focus still on the button. */
+      fig.addEventListener('focusin', function (e) {
+        var t = e.target;
+        keysIn = !!(t.matches && t.matches(':focus-visible'));
+        schedule();
+      });
+      fig.addEventListener('focusout', function (e) {
+        if (!e.relatedTarget || !fig.contains(e.relatedTarget)) { keysIn = false; schedule(); }
+      });
+      document.addEventListener('visibilitychange', schedule);
+      if (!inView) {
+        new IntersectionObserver(function (entries) {
+          inView = entries[entries.length - 1].isIntersecting;
+          schedule();
+        }).observe(fig.querySelector('.handoff__stations'));
+      }
+      schedule();
     }
 
     /* ---------- 2. search your chats ---------- */
@@ -339,8 +387,8 @@ if (typeof document !== 'undefined') {
       /* the comparison line is the one already written in the page, so it reads the same before and after */
       var compareLine = status.innerHTML;
       var lines = {
-        first: 'First save, Dec 03, 2026: 2 records.',
-        second: 'Second save, Dec 03, 2026: 4 records. The first save is still kept.'
+        first: 'First save, Nov 12, 2026: 148 messages.',
+        second: 'Second save, Dec 09, 2026: 386 messages. The first save is still kept.'
       };
 
       function show(view) {
@@ -376,10 +424,7 @@ if (typeof document !== 'undefined') {
         compareDemo();
         handoff();
       } catch (err) {
-        /* whatever went wrong, the page keeps its finished, readable state */
-        root.classList.remove('will-play');
-        var fig = document.getElementById('handoff');
-        if (fig) { fig.setAttribute('data-step', '2'); }
+        /* whatever went wrong, the page keeps its readable state: the first example, standing still */
       }
     }
 
