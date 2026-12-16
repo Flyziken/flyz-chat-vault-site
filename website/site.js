@@ -204,11 +204,17 @@ if (typeof document !== 'undefined') {
           { transform: 'translateY(-2px)', offset: 0.7, easing: GLIDE }, { transform: 'none' }
         ], { delay: delay, duration: 460 });
       }
-      function rightEnd(item) { return [item.querySelector('.attach'), item.querySelector('.msg--carry'), item.querySelector('.msg--pickup')]; }
+      /* the blank answer arrives with its sorry face, which then droops 2 px, once */
+      function sorry(item, at) {
+        play(item.querySelector('.turn--blank'), rise, at, 460);
+        item.querySelector('.face--sorry').animate([{ transform: 'translateY(-2px)' }, { transform: 'none' }],
+          { delay: at + 460, duration: 380, easing: GLIDE, fill: 'backwards' });
+      }
+      function rightEnd(item) { return [item.querySelector('.attach'), item.querySelector('.msg--carry'), item.querySelector('.turn--pickup')]; }
       function fileArrives(item, at) {
         play(item.querySelector('.pill--file'), slideIn, at, 520, GLIDE);
         play(item.querySelector('.msg--carry'), rise, at + 180, 440);
-        play(item.querySelector('.msg--pickup'), rise, at + 420, 460);
+        play(item.querySelector('.turn--pickup'), rise, at + 420, 460);
       }
 
       /* ---- the cycle: left, then middle, then right (times after the swap, in ms) ---- */
@@ -235,7 +241,7 @@ if (typeof document !== 'undefined') {
           /* right: the right arrow nudges, a new chat knows nothing, then the file arrives and it carries on */
           nudge(routes[1], 1300);
           play(other.querySelector('.msg--ask'), rise, 1460, 460);
-          play(other.querySelector('.msg--blank'), rise, 1700, 460);
+          sorry(other, 1700);
           fileArrives(other, 2160);
           fades.forEach(function (a) { a.cancel(); });
         }, OUT_MS);
@@ -272,7 +278,7 @@ if (typeof document !== 'undefined') {
       /* everything the opening brings in; until then the stage keeps its size and shows nothing */
       var waiting = [fromCard, toCard, vault, routes[0], routes[1], kept, saved, limit,
         leftChat.querySelector('.chat-title'), leftChat.querySelector('.msg--user'), leftChat.querySelector('.msg--bot'),
-        rightChat.querySelector('.msg--ask'), rightChat.querySelector('.msg--blank')].concat(rightEnd(rightChat));
+        rightChat.querySelector('.msg--ask'), rightChat.querySelector('.turn--blank')].concat(rightEnd(rightChat));
       waiting.forEach(function (el) { el.style.opacity = '0'; });
       root.classList.remove('hero-opening');
 
@@ -294,7 +300,7 @@ if (typeof document !== 'undefined') {
         /* b. the new chat, close beside it, that knows nothing; then hold so it can be read */
         var B = 1150;
         play(rightChat.querySelector('.msg--ask'), rise, B + 300, 460);
-        play(rightChat.querySelector('.msg--blank'), rise, B + 540, 460);
+        sorry(rightChat, B + 540);
         var SLIDE = B + 540 + 460 + 1200;
         var SLIDE_MS = 860;
 

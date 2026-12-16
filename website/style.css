@@ -111,6 +111,22 @@ html:not(.js) .needs-js{display:none}
 /* the new chat that knows nothing: a quieter, greyer answer */
 .msg--blank{background:#eef0f4;color:var(--quiet)}
 .station--to .msg--pickup{max-width:calc(100% - 40px)}
+/* the new chat's face, beside its answers like a chat avatar: sorry when it has nothing to give,
+   glad once the file has arrived. The bubbles keep their width; the face sits in front of them */
+.turn{display:flex;align-items:flex-end;gap:6px}
+.turn .msg{min-width:0;max-width:min(88%,100% - 30px)}
+.turn .msg--pickup{max-width:calc(100% - 70px)}
+.face{flex:none;width:24px;height:24px;overflow:visible}
+.face__disc{fill:#d5e3f7}
+.face--glad .face__disc{fill:var(--sky)}
+.face__eye{fill:var(--navy)}
+.face__mouth{fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round}
+/* on phones the pause button gets its own strip under the last answer instead of narrowing it */
+@media (max-width:420px){
+  .face{width:22px;height:22px}
+  .station--to.card{padding-bottom:56px}
+  .turn .msg--pickup{max-width:min(88%,100% - 28px)}
+}
 .pill--file{background:var(--sun);text-align:left}
 
 .station--vault{display:grid;justify-items:center;padding:4px 0}
