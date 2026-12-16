@@ -370,17 +370,34 @@ if (typeof document !== 'undefined') {
       });
       document.addEventListener('visibilitychange', schedule);
 
-      /* the opening starts once about 40% of the stage (or 40% of the screen, when the stage is
-         taller than the screen) is in view; it plays once and, once started, always finishes */
+      /* the opening starts once the stage sits well up the screen: its centre at or above 70% of the
+         screen's height, or, for a stage taller than the screen, its top at or above 45%. It plays
+         once and, once started, always finishes. A stage already above the screen counts as ready,
+         so the stage is never left empty. */
+      function ready() {
+        var r = stations.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        return r.height <= vh ? r.top + r.height / 2 <= 0.7 * vh : r.top <= 0.45 * vh;
+      }
+      function check() {
+        if (opened || !ready()) { return; }
+        open();
+        window.removeEventListener('scroll', check);
+        window.removeEventListener('resize', check);
+        schedule();
+      }
       var steps = [];
       for (var k = 0; k <= 20; k += 1) { steps.push(k / 20); }
+      /* wakes up as the stage moves through the top 70% of the screen; scroll and resize cover the rest */
+      new IntersectionObserver(check, { rootMargin: '0px 0px -30% 0px', threshold: steps }).observe(stations);
+      window.addEventListener('scroll', check, { passive: true });
+      window.addEventListener('resize', check);
+      /* the cycle only turns while some of the stage is on screen */
       new IntersectionObserver(function (entries) {
-        var e = entries[entries.length - 1];
-        inView = e.isIntersecting;
-        var enough = e.intersectionRect.height >= 0.4 * Math.min(e.boundingClientRect.height, window.innerHeight);
-        if (!opened && enough) { open(); }
+        inView = entries[entries.length - 1].isIntersecting;
         schedule();
-      }, { threshold: steps }).observe(stations);
+      }).observe(stations);
+      check();
     }
 
     /* ---------- 2. search your chats ---------- */
