@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flyz Chat Vault: a local archive for your AI chats</title>
-<meta name="description" content="Flyz Chat Vault is a Chrome extension that saves the ChatGPT, Claude and Gemini conversations you choose into your browser, so you can search, compare and export them later.">
+<title>AI Chat Exporter: download your AI chats as Markdown</title>
+<meta name="description" content="Save supported ChatGPT, Claude and Gemini conversations in your browser, then search them and export them as Markdown.">
+<link rel="canonical" href="https://chatexporter.flyz.dev/">
 <link rel="icon" href="assets/icon128.png">
 <link rel="preload" href="assets/fonts-friendly/Fredoka-normal-300-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts-friendly/Nunito-normal-200-1000-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,7 +18,7 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top wrap">
-  <a class="brand" href="index.html"><img src="assets/icon128.png" alt="" width="28" height="28">Flyz Chat Vault</a>
+  <a class="brand" href="index.html"><img src="assets/icon128.png" alt="" width="28" height="28">AI Chat Exporter</a>
   <nav aria-label="Main"><a href="#why">Why</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="support.html">Support</a></nav>
 </header>
 
@@ -30,7 +31,7 @@
       <p class="pitch">Hit a usage limit in the middle of something? Moving to another assistant? Keep your own copy of the conversation and carry on somewhere else.</p>
     </div>
     <div class="hero__say">
-      <p class="lede">Flyz Chat Vault saves the ChatGPT, Claude and Gemini conversations you choose into your browser. Search them, see how a chat changed between saves, and export them when you need a copy.</p>
+      <p class="lede">AI Chat Exporter saves the ChatGPT, Claude and Gemini conversations you choose into your browser. Search them, see how a chat changed between saves, and export them when you need a copy.</p>
       <p class="hero__cta"><a id="availability" class="button" href="https://chromewebstore.google.com/detail/flyz-chat-vault-%E2%80%93-ai-chat/obpjhpdkfemcfmmdadhmknlclebocbje" rel="noopener">Add to Chrome, it's free</a></p>
       <p class="note">Free during early access. No account. Your chats stay on your device.</p>
     </div>
@@ -58,7 +59,7 @@
       </p>
 
       <div class="station station--vault" role="group" aria-labelledby="station-vault">
-        <p class="station__head"><span class="station__name" id="station-vault">Your vault</span> <span class="station__sub">in your browser</span></p>
+        <p class="station__head"><span class="station__name" id="station-vault">Your archive</span> <span class="station__sub">in your browser</span></p>
         <div class="vault">
           <div class="safe" aria-hidden="true">
             <span class="safe__dial"></span>
@@ -102,10 +103,10 @@
       </div>
       <div class="case case--white">
         <h3>You are switching assistants</h3>
-        <p>Bring your history along. Import ChatGPT's own export file, download your whole archive as a ZIP, or move it to another browser with a password-protected <code>.fvault</code> backup.</p>
+        <p>Bring your history along. Import ChatGPT's own export file, download your whole archive as a ZIP, or move it to another browser with a password-protected backup.</p>
       </div>
     </div>
-    <p class="why__note">Flyz Chat Vault does not send anything to another assistant for you. It gives you the files, and you decide where they go. How much of a long chat another assistant can read at once depends on that assistant.</p>
+    <p class="why__note">AI Chat Exporter does not send anything to another assistant for you. It gives you the files, and you decide where they go. How much of a long chat another assistant can read at once depends on that assistant.</p>
   </div>
 </section>
 
@@ -127,7 +128,7 @@
       <p>Every saved chat lands in one place in your browser, with its title, source and date. Pin the ones you return to, and sort the rest with folders and tags.</p>
     </div>
     <figure class="plate plate--library">
-      <div class="frame"><span class="crop"><img class="shot" src="assets/1-library-1280x800.png" alt="The Flyz Chat Vault archive with a list of saved chats, folders and tags, and one conversation open" width="1280" height="800" loading="lazy"></span></div>
+      <div class="frame"><span class="crop"><img class="shot" src="assets/1-library-1280x800.png" alt="The archive with a list of saved chats, folders and tags, and one conversation open" width="1280" height="800" loading="lazy"></span></div>
       <p class="plate__more"><a href="assets/1-library-1280x800.png">Open the full-size screenshot<span class="sr-only"> of the archive</span></a></p>
     </figure>
   </div>
@@ -138,7 +139,7 @@
       <p>Open a supported conversation, click the toolbar icon, confirm once and press <strong>Save</strong>. Nothing is saved in the background and the extension has no standing access to any site.</p>
     </div>
     <figure class="plate plate--popup">
-      <div class="frame"><span class="crop"><img class="shot" src="assets/5-popup-1280x800.png" alt="The Flyz Chat Vault popup ready to save the open ChatGPT conversation" width="1280" height="800" loading="lazy"></span></div>
+      <div class="frame"><span class="crop"><img class="shot" src="assets/5-popup-1280x800.png" alt="The extension popup ready to save the open ChatGPT conversation" width="1280" height="800" loading="lazy"></span></div>
       <p class="plate__more"><a href="assets/5-popup-1280x800.png">Open the full-size screenshot<span class="sr-only"> of the popup</span></a></p>
     </figure>
   </div>
@@ -249,7 +250,7 @@
   <div class="fine__panel wrap">
     <div class="fine__page">
       <h2>Privacy</h2>
-      <p>Saved chats are stored in your browser. Flyz Chat Vault has no server, no account and no analytics. While saving, it reads the conversation from the provider's own site using the session already open in that tab; nothing is sent to us. Device encryption is optional.</p>
+      <p>Saved chats are stored in your browser. AI Chat Exporter has no server, no account and no analytics. While saving, it reads the conversation from the provider's own site using the session already open in that tab; nothing is sent to us. Device encryption is optional.</p>
       <p><a href="privacy.html">Read the privacy policy</a></p>
     </div>
     <div class="fine__page fine__page--limits">
@@ -269,7 +270,7 @@
     <div class="access__body">
       <p>Every feature works for free during early access. Some are marked PRO; from version 1.1 they become part of a one-time Pro license, and early-access users get the founder price. Viewing, searching, backing up, deleting and exporting your saved chats to Markdown, TXT, JSON or ZIP always stays free.</p>
       <p>If it saved you some time, you can <a href="https://buymeacoffee.com/flyz" rel="noopener noreferrer">buy me a coffee</a>. Only if you feel like it.</p>
-      <p class="aside">Flyz Chat Vault is an independent tool. It is not made, affiliated with or endorsed by OpenAI, Anthropic or Google.</p>
+      <p class="aside">AI Chat Exporter is an independent tool. It is not made, affiliated with or endorsed by OpenAI, Anthropic or Google.</p>
       <p>Something did not save the way you expected? <a href="support.html">Tell us on the help page.</a></p>
     </div>
   </div>
@@ -291,7 +292,7 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap foot__row"><span>Flyz Chat Vault · early access · v1.0.0</span><div class="foot__links"><a href="privacy.html">Privacy</a><a href="support.html">Support</a></div></div>
+  <div class="wrap foot__row"><span>AI Chat Exporter · early access</span><div class="foot__links"><a href="privacy.html">Privacy</a><a href="support.html">Support</a></div></div>
 </footer>
 </body>
 </html>
