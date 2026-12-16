@@ -253,45 +253,64 @@ if (typeof document !== 'undefined') {
         ], { delay: delay, duration: 420 });
       }
 
-      /* ---- the opening, once ---- */
-      var HOLD = 1200;
+      /* ---- the opening, once per page view ----
+         a. the long chat arrives and runs into its limit;
+         b. a new chat arrives beside it and knows nothing (held long enough to read);
+         c. the solution: the new chat moves aside, then 1. you save, 2. your archive, 3. you carry the file. */
       var opened = false;
       var opening = false;
+      var GAP = 24;
       function startShift() {
         toCard.style.transform = '';
         var a = fromCard.getBoundingClientRect();
         var b = toCard.getBoundingClientRect();
-        var gap = 24;
-        if (b.left >= a.right - 1) { return { x: Math.round(a.right + gap - b.left), y: 0 }; }
-        return { x: 0, y: Math.round(a.bottom + gap - b.top) };
+        if (b.left >= a.right - 1) { return { x: Math.round(a.right + GAP - b.left), y: 0 }; }
+        return { x: 0, y: Math.round(a.bottom + GAP - b.top) };
       }
-      var waiting = [vault, routes[0], routes[1], kept, saved].concat(rightEnd(places[2].items[0]));
-      function placeStart() {
-        var s = startShift();
-        toCard.style.transform = 'translate(' + s.x + 'px,' + s.y + 'px)';
-        waiting.forEach(function (el) { el.style.opacity = '0'; });
-        return s;
-      }
-      placeStart();
+      var leftChat = places[0].items[0];
+      var rightChat = places[2].items[0];
+      /* everything the opening brings in; until then the stage keeps its size and shows nothing */
+      var waiting = [fromCard, toCard, vault, routes[0], routes[1], kept, saved, limit,
+        leftChat.querySelector('.chat-title'), leftChat.querySelector('.msg--user'), leftChat.querySelector('.msg--bot'),
+        rightChat.querySelector('.msg--ask'), rightChat.querySelector('.msg--blank')].concat(rightEnd(rightChat));
+      waiting.forEach(function (el) { el.style.opacity = '0'; });
       root.classList.remove('hero-opening');
-      window.addEventListener('resize', function () { if (!opened) { placeStart(); } });
 
       function open() {
         opened = true;
         opening = true;
-        var s = placeStart();
+        var s = startShift();
         var wide = s.x !== 0;
+        var at = 'translate(' + s.x + 'px,' + s.y + 'px)';
+        var arrive = [{ opacity: 0, transform: 'translateY(10px) scale(.96)' }, { opacity: 1, transform: 'none' }];
+
+        /* a. the long chat */
+        play(fromCard, arrive, 0, 520);
+        play(leftChat.querySelector('.chat-title'), fadeIn, 200, 240, GLIDE);
+        play(leftChat.querySelector('.msg--user'), rise, 360, 460);
+        play(leftChat.querySelector('.msg--bot'), rise, 560, 460);
+        play(limit, popIn, 760, 420);
+
+        /* b. the new chat, close beside it, that knows nothing; then hold so it can be read */
+        var B = 1150;
+        play(rightChat.querySelector('.msg--ask'), rise, B + 300, 460);
+        play(rightChat.querySelector('.msg--blank'), rise, B + 540, 460);
+        var SLIDE = B + 540 + 460 + 1200;
+        var SLIDE_MS = 860;
+
+        /* c. the new chat moves aside on a glide with a 4 px settle (one animation from its arrival
+           to its place, so the two moves never fight), then the story in its own order */
+        var total = SLIDE + SLIDE_MS - B;
         var over = wide ? 'translate(4px,0)' : 'translate(0,4px)';
-        /* the new chat moves aside: a glide with a 4 px settle, never linear */
         toCard.animate([
-          { transform: 'translate(' + s.x + 'px,' + s.y + 'px)', easing: GLIDE },
-          { transform: over, offset: 0.82, easing: GLIDE },
-          { transform: 'none' }
-        ], { delay: HOLD, duration: 860, fill: 'backwards' });
-        /* then the story in its own order, each arrow before what it leads to:
-           1. you save   2. your archive, the saved card, "Saved on your device"   3. you carry the file, and the new chat carries on */
+          { opacity: 0, transform: at + ' translateY(10px) scale(.96)', easing: SETTLE },
+          { opacity: 1, transform: at, offset: 520 / total, easing: GLIDE },
+          { opacity: 1, transform: at, offset: (SLIDE - B) / total, easing: GLIDE },
+          { opacity: 1, transform: over, offset: (SLIDE - B + 0.82 * SLIDE_MS) / total, easing: GLIDE },
+          { opacity: 1, transform: 'none' }
+        ], { delay: B, duration: total, fill: 'backwards' });
         var arrowFrom = wide ? 'translateX(-8px)' : 'translateY(-8px)';
-        var STEP1 = HOLD + 950;
+        var STEP1 = SLIDE + 950;
         var STEP2 = STEP1 + 420;
         var STEP3 = STEP2 + 600;
         play(routes[0], [{ opacity: 0, transform: arrowFrom }, { opacity: 1, transform: 'none' }], STEP1, 420, GLIDE);
@@ -299,10 +318,15 @@ if (typeof document !== 'undefined') {
         play(kept, underDrawing, STEP2 + 180, 480);
         play(saved, popIn, STEP2 + 330, 380);
         play(routes[1], [{ opacity: 0, transform: arrowFrom }, { opacity: 1, transform: 'none' }], STEP3, 420, GLIDE);
-        fileArrives(places[2].items[0], STEP3 + 260);
-        toCard.removeAttribute('style');
+        fileArrives(rightChat, STEP3 + 260);
         waiting.forEach(function (el) { el.removeAttribute('style'); });
-        /* ends at STEP3 + 260 + 420 + 460 = HOLD + 3110 ms; then the first example rests before the cycle starts */
+
+        /* the pause button arrives with the new chat in its corner, when it has settled */
+        window.setTimeout(function () {
+          pauseBtn.hidden = false;
+          pauseBtn.animate(fadeIn, { duration: 300, easing: GLIDE });
+        }, SLIDE + SLIDE_MS);
+        /* ends at STEP3 + 260 + 420 + 460; then the first example rests its normal time before the cycle */
         window.setTimeout(function () { opening = false; schedule(); }, STEP3 + 1140);
       }
 
@@ -325,7 +349,6 @@ if (typeof document !== 'undefined') {
         schedule();
       }
 
-      pauseBtn.hidden = false;
       pauseBtn.addEventListener('click', function () {
         held = !held;
         if (!held) { keysIn = false; }
@@ -347,14 +370,14 @@ if (typeof document !== 'undefined') {
       });
       document.addEventListener('visibilitychange', schedule);
 
-      /* the opening starts once at least half of the stage (or half the screen, when the stage is
-         taller than the screen) is in view */
+      /* the opening starts once about 40% of the stage (or 40% of the screen, when the stage is
+         taller than the screen) is in view; it plays once and, once started, always finishes */
       var steps = [];
       for (var k = 0; k <= 20; k += 1) { steps.push(k / 20); }
       new IntersectionObserver(function (entries) {
         var e = entries[entries.length - 1];
         inView = e.isIntersecting;
-        var enough = e.intersectionRect.height >= 0.5 * Math.min(e.boundingClientRect.height, window.innerHeight);
+        var enough = e.intersectionRect.height >= 0.4 * Math.min(e.boundingClientRect.height, window.innerHeight);
         if (!opened && enough) { open(); }
         schedule();
       }, { threshold: steps }).observe(stations);

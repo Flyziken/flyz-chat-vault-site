@@ -84,15 +84,14 @@ html:not(.js) .needs-js{display:none}
 .note{font-size:1rem;font-weight:700;margin:14px 0 0}
 
 /* the handoff: a chat is saved into your archive, then carried to another assistant */
-.handoff{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;row-gap:12px;align-items:center;margin-top:clamp(30px,3.2vw,44px)}
-.handoff__stations{grid-column:1 / -1}
-.handoff figcaption{grid-column:1;font-size:.9375rem;line-height:1.45}
-/* the quiet stop button: a 32 px disc in a 44 px hit area, beside the caption */
-.handoff__pause{grid-column:2;grid-row:2;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--navy);cursor:pointer}
+.handoff{position:relative;margin-top:clamp(30px,3.2vw,44px)}
+/* the quiet stop button: a 32 px disc in a 44 px hit area, in the stage's bottom-right corner.
+   That corner is the right-hand card's; its last answer keeps clear of it (see .msg--pickup) */
+.handoff__pause{position:absolute;right:6px;bottom:6px;z-index:1;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--navy);cursor:pointer}
 .handoff__pause svg{width:32px;height:32px}
 .handoff__pause:focus-visible{outline-offset:-1px}
-.handoff__disc{fill:var(--white);transition:fill .14s ease-out}
-.handoff__pause:hover .handoff__disc{fill:var(--cloud)}
+.handoff__disc{fill:var(--cloud);transition:fill .14s ease-out}
+.handoff__pause:hover .handoff__disc{fill:var(--sky)}
 .handoff__bars{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
 .handoff__play{fill:currentColor}
 .handoff__pause:not(.is-paused) .handoff__play,.handoff__pause.is-paused .handoff__bars{display:none}
@@ -111,6 +110,7 @@ html:not(.js) .needs-js{display:none}
 .station--to .msg + .msg{margin-top:0}
 /* the new chat that knows nothing: a quieter, greyer answer */
 .msg--blank{background:#eef0f4;color:var(--quiet)}
+.station--to .msg--pickup{max-width:calc(100% - 40px)}
 .pill--file{background:var(--sun);text-align:left}
 
 .station--vault{display:grid;justify-items:center;padding:4px 0}
@@ -152,7 +152,8 @@ html:not(.js) .needs-js{display:none}
 .route__arrow--v .route__dots{stroke-dasharray:.1 6.3 .1 6.3 .1 6.3 .1 6.3 .1 6.3 .1 17.9}
 .route__arrow marker{overflow:visible}
 /* until the opening has placed everything, the middle and the right-hand card wait unseen */
-.hero-opening .handoff .route,.hero-opening .handoff .station--vault,.hero-opening .handoff .station--to{opacity:0}
+/* set by script only when the opening will play: the stage keeps its size but starts empty */
+.hero-opening .handoff .route,.hero-opening .handoff .station{opacity:0}
 
 @keyframes pop{
   from{transform:scale(.85);opacity:0}
