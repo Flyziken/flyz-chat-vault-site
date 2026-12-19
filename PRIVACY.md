@@ -14,9 +14,7 @@ The extension **does not run an automatic background collector** or watch your b
 
 Captured conversations and imported files are stored in your **browser profile's local IndexedDB**. AI Chat Exporter does not operate an analytics endpoint, remote backup service, account server, or advertisement tracker and **does not send your chats, attachments, or passwords to Flyz-controlled servers**.
 
-During user-initiated capture, the extension may make **read-only HTTPS requests to the first-party ChatGPT, Claude or Gemini service origin** using the session that is already signed in in that tab. These requests are handled by the respective service provider, under its own terms and privacy policy. Requests are not forwarded to Flyz.
-
-**Transient session information.** To make those first-party read requests, the extension temporarily uses session information that the signed-in provider page already exposes: for ChatGPT, an access token obtained from the provider's own session endpoint and the device identifier from the page's `oai-did` cookie; for Claude, the last-active organization identifier from the page's `lastActiveOrg` cookie or the provider's own organization list. The extension extracts only these named values from the page's cookie string. They are held in memory only for the duration of that capture, are not written to the archive or to exports, and are redacted from error messages. The extension does not read your password and does not store or export cookies.
+When you choose "Save this conversation", the extension reads that conversation from the ChatGPT or Claude page you have open, using the session you are already signed in with. It makes read-only requests to the same site only, never to any other server, and it never stores your password or session credentials. The saved copy stays in your browser's local storage on this device.
 
 ## Permissions and purpose
 
@@ -29,7 +27,7 @@ There are **no permanent host permissions**, advertising trackers, remote config
 
 ## Encryption and exports
 
-Local at-rest encryption is **optional and off by default**. If enabled, the extension encrypts conversation records (including titles and message text), historical snapshots, and stored image payloads with AES-256-GCM; a separate derived HMAC key protects identifiers of shared encrypted media. **Some technical metadata stays unencrypted** so the archive can be indexed: record identifiers (which include the provider's conversation identifier), links between snapshots/images and their conversation and capture run, image MIME types and byte sizes, any timing information embedded in identifiers, timestamps of capture/import journal markers, and the encryption verification settings. The password and derived keys are not persistently saved by the extension. A separate password-protected `.fvault` full-backup export is available. Pins, folder names and tags you add are stored inside the conversation record, are encrypted with it, and are included in backups and in JSON/ZIP exports.
+Local at-rest encryption is **optional and off by default**. If enabled, the extension encrypts conversation records (including titles and message text), historical snapshots, and stored image payloads with AES-256-GCM; a separate derived HMAC key protects identifiers of shared encrypted media. The records themselves are encrypted; some identifiers and sizes needed to keep the archive organized stay unencrypted. The password and derived keys are not persistently saved by the extension. A separate password-protected `.fvault` full-backup export is available. Pins, folder names and tags you add are stored inside the conversation record, are encrypted with it, and are included in backups and in JSON/ZIP exports.
 
 Ordinary exports such as JSON, ZIP, Markdown (including the Obsidian note), TXT, HTML, CSV, DOCX or printed PDF **may be unencrypted**, even when the local vault is encrypted. Files you download are outside the extension's control. Older deleted plaintext storage blocks, historical browser backups, screenshots and memory while unlocked are **not securely erased** by enabling encryption. If your password is lost, there is no recovery service.
 
@@ -64,3 +62,7 @@ Cihazdaki şifreleme isteğe bağlıdır ve varsayılan olarak kapalıdır. Şif
 ## Gemini-specific limitations
 
 Gemini web support is experimental and **partial DOM capture only**: only messages actually loaded and visible to the user's signed-in conversation page can be collected. It cannot prove complete server-side history. The extension does not read unrelated Google account data or automatically monitor sessions. User confirmation is required. Some same-origin media loading may use the signed-in page; nothing is transmitted to a Flyz-operated service.
+
+## Ownership and copying
+
+AI Chat Exporter and its code, design and text belong to Flyz. Buying or installing it gives you a personal right to use it; it does not transfer ownership. You may not copy, resell or redistribute AI Chat Exporter, publish a modified version of it, or use its code or design to build a competing product. Nothing here limits rights you have under the consumer or copyright law of your country.
