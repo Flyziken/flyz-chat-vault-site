@@ -11,7 +11,7 @@
 <link rel="preload" href="assets/fonts-friendly/Nunito-normal-200-1000-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts-friendly/fonts.css">
 <link rel="stylesheet" href="style.css">
-<script>(function(d,w){var c=d.documentElement.classList;c.add('js');if(w.matchMedia&&!w.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in w&&d.documentElement.animate){c.add('hero-opening');}})(document,window);</script>
+<script>(function(d,w){var c=d.documentElement.classList;c.add('js');if(w.matchMedia&&!w.matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in w&&d.documentElement.animate){c.add('hero-opening');w.setTimeout(function(){c.remove('hero-opening');},1500);}})(document,window);</script>
 <script src="site.js" defer onerror="document.documentElement.classList.remove('js','hero-opening')"></script>
 </head>
 <body>
