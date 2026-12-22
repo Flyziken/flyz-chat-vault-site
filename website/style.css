@@ -351,10 +351,11 @@ html:not(.js) .needs-js{display:none}
 @media (max-width:640px){
   .pitch{width:94%}
   .top nav a,.foot a{padding-inline:13px}
-  .plate--library{--cx:0;--cy:280;--cw:300;--ch:380}
-  .plate--search{--cx:0;--cy:62;--cw:300;--ch:306}
-  .plate--versions{--cx:343;--cy:285;--cw:445;--ch:300}
-  .plate--export{--cx:840;--cy:690;--cw:400;--ch:110}
+  .plate--library{--cx:0;--cy:286;--cw:300;--ch:412}
+  .plate--search{--cx:0;--cy:66;--cw:300;--ch:312}
+  .plate--versions{--cx:342;--cy:276;--cw:450;--ch:316}
+  .plate--export{--cx:836;--cy:754;--cw:398;--ch:60}
+  .plate--export .crop{background:#fff}
   /* a crop is never shown wider than its own pixels */
   .plate .frame:not(.frame--popup){width:fit-content;max-width:100%}
   .plate .crop{width:calc(var(--cw) * 1px);max-width:100%}
