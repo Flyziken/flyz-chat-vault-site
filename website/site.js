@@ -1,109 +1,38 @@
-/* AI Chat Exporter site. Three small things, all inside the page:
-   1. the hero: five example chats take turns, each saved into your archive, then exported and
-      carried to another assistant;
-   2. "Search your chats" runs a tiny real matcher over the five example rows;
-   3. "See what changed" switches between two saves and their comparison.
+/* AI Chat Exporter site. One small thing, inside the page: in the hero four example chats take
+   turns, each saved into your archive, then exported and carried to another assistant.
    Nothing here talks to a network or keeps anything between visits. */
-
-/* ---------- the matcher ----------
-   Syntax it understands, and nothing more:
-   word            the word appears in the title or the first message
-   "two words"     that exact phrase appears
-   a OR b          either side may match
-   -word           the word must not appear
-   tag:x  folder:x  title:x  source:x  is:pinned     filters                     */
-var VaultSearch = (function () {
-  'use strict';
-
-  function parse(query) {
-    var re = /(-)?(?:(tag|folder|title|source|is):)?(?:"([^"]*)"|(\S+))/g;
-    var groups = [];
-    var joinNext = false;
-    var m;
-    while ((m = re.exec(query))) {
-      var quoted = m[3] != null;
-      var raw = quoted ? m[3] : m[4];
-      if (!quoted && !m[1] && !m[2] && raw === 'OR') {
-        joinNext = groups.length > 0;
-        continue;
-      }
-      var term = { neg: !!m[1], key: m[2] || '', value: raw.toLowerCase() };
-      if (joinNext) { groups[groups.length - 1].push(term); } else { groups.push([term]); }
-      joinNext = false;
-    }
-    return groups;
-  }
-
-  function holds(term, row) {
-    var v = term.value;
-    switch (term.key) {
-      case 'tag': return row.tags.indexOf(v.replace(/^#/, '')) !== -1;
-      case 'folder': return row.folder.toLowerCase() === v;
-      case 'title': return row.title.toLowerCase().indexOf(v) !== -1;
-      case 'source': return row.source.toLowerCase() === v;
-      case 'is': return v === 'pinned' && row.pinned === true;
-      default: return (row.title + '\n' + row.text).toLowerCase().indexOf(v) !== -1;
-    }
-  }
-
-  function matches(groups, row) {
-    return groups.every(function (either) {
-      return either.some(function (term) { return holds(term, row) !== term.neg; });
-    });
-  }
-
-  /* the positive terms that are true for this row: these get underlined */
-  function hits(groups, row) {
-    var out = [];
-    groups.forEach(function (either) {
-      either.forEach(function (term) { if (!term.neg && holds(term, row)) { out.push(term); } });
-    });
-    return out;
-  }
-
-  return { parse: parse, matches: matches, hits: hits };
-})();
-
-if (typeof module !== 'undefined' && module.exports) { module.exports = VaultSearch; }
 
 /* the hero's examples, shown in turn. The first one is also written in the page,
    so it is what shows without script and with reduced motion. */
 var HANDOFF_EXAMPLES = [
-  { title: 'Health diary: symptoms and test results', range: 'Aug 12 – Dec 09, 2026', count: '512 messages',
+  { title: 'Health diary: symptoms and test results', from: 'ChatGPT', to: 'Claude', popup: 'popup-348x353@2x.png', count: '512 messages',
     user: 'Headaches again, three mornings this week. Same pattern as March?',
     bot: 'Added. For Thursday\'s appointment, your questions so far…',
     file: 'Health-diary-symptoms-and-test-results-chatgpt.md',
     ask: 'Is this the same pattern as March?',
     blank: 'I don\'t have your earlier notes. What happened in March?',
     pickup: 'Yes, like March: three mornings in a row. For Thursday…' },
-  { title: 'Novel draft: The Salt Year', range: 'Feb 03 – Dec 09, 2026', count: '1,240 messages',
+  { title: 'Novel draft: The Salt Year', from: 'ChatGPT', to: 'Claude', popup: 'popup-novel.png', count: '1,240 messages',
     user: 'Chapter 23: she finally reads the letter. Keep it under two pages.',
     bot: 'Here is the scene, picking up at the kitchen door…',
     file: 'Novel-draft-The-Salt-Year-chatgpt.md',
     ask: 'Continue chapter 23 from the letter.',
     blank: 'I haven\'t seen your novel. Can you paste the chapters?',
     pickup: 'Chapter 23, from the kitchen door: she unfolds the letter…' },
-  { title: 'Documentary script: The Last Ferry', range: 'Nov 04 – Dec 09, 2026', count: '386 messages',
+  { title: 'Documentary script: The Last Ferry', from: 'ChatGPT', to: 'Claude', popup: 'popup-ferry.png', count: '386 messages',
     user: 'Act two still sags after the storm. Can the harbour interview come earlier?',
     bot: 'Draft 7, scene 14: open on the empty ticket booth…',
     file: 'Documentary-script-The-Last-Ferry-chatgpt.md',
     ask: 'Move the harbour interview earlier.',
     blank: 'Which script is this? I don\'t have it.',
     pickup: 'Scene 14 moves up: the harbour interview now opens act two…' },
-  { title: 'Master\'s thesis: methods and literature', range: 'Aug 09 – Dec 09, 2026', count: '640 messages',
+  { title: 'Master\'s thesis: methods and literature', from: 'Claude', to: 'ChatGPT', popup: 'popup-thesis.png', count: '640 messages',
     user: 'My advisor says the sample section is thin. Her notes are below.',
     bot: 'Then 3.2 needs the recruitment steps. A revised version…',
-    file: 'Master-s-thesis-methods-and-literature-chatgpt.md', /* the apostrophe's spelling is being confirmed: change only this line */
+    file: 'Master-s-thesis-methods-and-literature-claude.md',
     ask: 'Revise 3.2 with my advisor\'s notes.',
     blank: 'I don\'t have your thesis or the notes.',
-    pickup: '3.2 revised: recruitment steps added, as her notes ask…' },
-  { title: 'Café plan: budget, menu, lease', range: 'Jun 10 – Dec 09, 2026', count: '455 messages',
-    user: 'The landlord wants 10% more. Does the budget still work with 28 seats?',
-    bot: 'With 28 seats you break even in month nine, if…',
-    file: 'Café-plan-budget-menu-lease-chatgpt.md',
-    ask: 'Does the budget work with 28 seats?',
-    blank: 'I don\'t know your budget. What are the numbers?',
-    pickup: 'With 28 seats and 10% more rent: break-even in month ten…' }
+    pickup: '3.2 revised: recruitment steps added, as her notes ask…' }
 ];
 /* seven seconds: long enough to read the new chat's blank answer and the answer that follows the file */
 var HANDOFF_TURN_MS = 7000;
@@ -116,7 +45,7 @@ if (typeof document !== 'undefined') {
 
     function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
-    /* ---------- 1. the hero: five example chats, each telling its short story in turn ----------
+    /* ---------- the hero: four example chats, each telling its short story in turn ----------
        Once, when the stage first comes into view, an opening shows the situation without the
        product: the long chat and a new chat that knows nothing stand side by side; the new chat
        moves aside, your archive comes in between, and with the exported file the new chat carries on.
@@ -139,10 +68,10 @@ if (typeof document !== 'undefined') {
       var toCard = fig.querySelector('.station--to');
       var vault = fig.querySelector('.station--vault');
       var routes = [fig.querySelector('.route--save'), fig.querySelector('.route--carry')];
-      var kept = fig.querySelector('.kept');
+      var popup = fig.querySelector('.popup');
+      var fromName = document.getElementById('station-from');
+      var toName = document.getElementById('station-to-sub');
       var limit = fig.querySelector('.limit .pill');
-      var saved = fig.querySelector('.saved .pill');
-      var doc = fig.querySelector('.keepsake__file');
 
       /* every place that names the chat holds one copy per example, stacked in the same spot */
       var current = 0;
@@ -152,10 +81,9 @@ if (typeof document !== 'undefined') {
           el.querySelector('.ex__user').textContent = ex.user;
           el.querySelector('.ex__bot').textContent = ex.bot;
         } },
-        { box: kept, fill: function (el, ex) {
-          el.querySelector('.kept__title').textContent = ex.title;
-          el.querySelector('.kept__range').textContent = ex.range;
-          el.querySelector('.kept__count').textContent = ex.count;
+        { box: popup, fill: function (el, ex) {
+          el.src = 'assets/' + ex.popup;
+          el.alt = 'The extension\'s popup: Saved to device, ' + ex.title + ', ' + ex.from + ', ' + ex.count + ', with Download Markdown and Open in archive';
         } },
         { box: fig.querySelector('.station--to .ex'), fill: function (el, ex) {
           el.querySelector('.ex__ask').textContent = ex.ask;
@@ -177,6 +105,8 @@ if (typeof document !== 'undefined') {
       });
       function swapTo(n) {
         current = n;
+        fromName.textContent = HANDOFF_EXAMPLES[n].from;
+        toName.textContent = HANDOFF_EXAMPLES[n].to + ', for example';
         places.forEach(function (place) {
           place.items.forEach(function (el, i) {
             el.classList.toggle('is-shown', i === n);
@@ -196,14 +126,7 @@ if (typeof document !== 'undefined') {
       var rise = [{ opacity: 0, transform: 'translateY(8px) scale(.96)' }, { opacity: 1, transform: 'none' }];
       var popIn = [{ opacity: 0, transform: 'scale(.85)' }, { opacity: 1, transform: 'none' }];
       var fadeIn = [{ opacity: 0 }, { opacity: 1 }];
-      var underDrawing = [{ opacity: 0, transform: 'translateY(-10px) scale(.96)' }, { opacity: 1, transform: 'none' }];
       var slideIn = [{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }];
-      function dip(delay) {
-        return doc.animate([
-          { transform: 'none', easing: GLIDE }, { transform: 'translateY(5px)', offset: 0.35, easing: GLIDE },
-          { transform: 'translateY(-2px)', offset: 0.7, easing: GLIDE }, { transform: 'none' }
-        ], { delay: delay, duration: 460 });
-      }
       /* the blank answer arrives with its sorry face, which then droops 2 px, once */
       function sorry(item, at) {
         play(item.querySelector('.turn--blank'), rise, at, 460);
@@ -220,7 +143,7 @@ if (typeof document !== 'undefined') {
       /* ---- the cycle: left, then middle, then right (times after the swap, in ms) ---- */
       var OUT_MS = 150;
       function enter(n) {
-        var leaving = [places[0].items[current], places[2].items[current], kept, saved, limit];
+        var leaving = [places[0].items[current], places[2].items[current], popup, limit, fromName, toName];
         var fades = leaving.map(function (el) {
           return el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: OUT_MS, easing: GLIDE, fill: 'forwards' });
         });
@@ -233,13 +156,13 @@ if (typeof document !== 'undefined') {
           play(chat.querySelector('.msg--user'), rise, 0, 460);
           play(chat.querySelector('.msg--bot'), rise, 160, 460);
           play(limit, popIn, 320, 420);
-          /* middle: the left arrow nudges, then the save lands in your archive */
+          play(fromName, fadeIn, 0, 240, GLIDE);
+          /* middle: the left arrow nudges, then the popup says it is saved */
           nudge(routes[0], 660);
-          dip(820);
-          play(kept, underDrawing, 860, 480);
-          play(saved, popIn, 1020, 380);
+          play(popup, rise, 820, 480);
           /* right: the right arrow nudges, a new chat knows nothing, then the file arrives and it carries on */
           nudge(routes[1], 1300);
+          play(toName, fadeIn, 1300, 240, GLIDE);
           play(other.querySelector('.msg--ask'), rise, 1460, 460);
           sorry(other, 1700);
           fileArrives(other, 2160);
@@ -276,7 +199,7 @@ if (typeof document !== 'undefined') {
       var leftChat = places[0].items[0];
       var rightChat = places[2].items[0];
       /* everything the opening brings in; until then the stage keeps its size and shows nothing */
-      var waiting = [fromCard, toCard, vault, routes[0], routes[1], kept, saved, limit,
+      var waiting = [fromCard, toCard, vault, routes[0], routes[1], limit,
         leftChat.querySelector('.chat-title'), leftChat.querySelector('.msg--user'), leftChat.querySelector('.msg--bot'),
         rightChat.querySelector('.msg--ask'), rightChat.querySelector('.turn--blank')].concat(rightEnd(rightChat));
       waiting.forEach(function (el) { el.style.opacity = '0'; });
@@ -321,8 +244,6 @@ if (typeof document !== 'undefined') {
         var STEP3 = STEP2 + 600;
         play(routes[0], [{ opacity: 0, transform: arrowFrom }, { opacity: 1, transform: 'none' }], STEP1, 420, GLIDE);
         play(vault, [{ opacity: 0, transform: 'translateY(10px) scale(.94)' }, { opacity: 1, transform: 'none' }], STEP2, 560);
-        play(kept, underDrawing, STEP2 + 180, 480);
-        play(saved, popIn, STEP2 + 330, 380);
         play(routes[1], [{ opacity: 0, transform: arrowFrom }, { opacity: 1, transform: 'none' }], STEP3, 420, GLIDE);
         fileArrives(rightChat, STEP3 + 260);
         waiting.forEach(function (el) { el.removeAttribute('style'); });
@@ -406,155 +327,8 @@ if (typeof document !== 'undefined') {
       check();
     }
 
-    /* ---------- 2. search your chats ---------- */
-    function searchDemo() {
-      var demo = document.getElementById('search-demo');
-      if (!demo) { return; }
-      var chips = demo.querySelectorAll('.chip[data-query]');
-      var clear = demo.querySelector('[data-clear]');
-      var count = demo.querySelector('.demo__count');
-      var note = demo.querySelector('.demo__note');
-      var rows = [];
-
-      each(demo.querySelectorAll('.chat'), function (tr) {
-        var pick = function (sel) { return tr.querySelector(sel); };
-        var tags = [];
-        each(tr.querySelectorAll('.e-tag'), function (el) { tags.push(el.textContent.replace(/^#/, '').toLowerCase()); });
-        rows.push({
-          tr: tr,
-          elTitle: pick('.e-title'), elLine: pick('.e-line'), elSource: pick('.e-source'),
-          elFolder: pick('.e-folder'), elPin: pick('.e-pin'), elOut: pick('.e-out'),
-          title: pick('.e-title').textContent,
-          text: pick('.e-line').textContent,
-          source: pick('.e-source').textContent,
-          folder: pick('.e-folder') ? pick('.e-folder').textContent : '',
-          tags: tags,
-          pinned: tr.getAttribute('data-pinned') === 'true'
-        });
-      });
-
-      function underline(el, original, needles) {
-        var lower = original.toLowerCase();
-        var spans = [];
-        needles.forEach(function (needle) {
-          if (!needle) { return; }
-          var at = 0;
-          while ((at = lower.indexOf(needle, at)) !== -1) { spans.push([at, at + needle.length]); at += needle.length; }
-        });
-        el.textContent = '';
-        if (!spans.length) { el.textContent = original; return; }
-        spans.sort(function (a, b) { return a[0] - b[0]; });
-        var pos = 0;
-        spans.forEach(function (s) {
-          if (s[1] <= pos) { return; }
-          var from = Math.max(s[0], pos);
-          if (from > pos) { el.appendChild(document.createTextNode(original.slice(pos, from))); }
-          var mark = document.createElement('mark');
-          mark.textContent = original.slice(from, s[1]);
-          el.appendChild(mark);
-          pos = s[1];
-        });
-        if (pos < original.length) { el.appendChild(document.createTextNode(original.slice(pos))); }
-      }
-
-      function run(query, noteText) {
-        var groups = VaultSearch.parse(query || '');
-        var active = groups.length > 0;
-        var kept = 0;
-        rows.forEach(function (row) {
-          var ok = !active || VaultSearch.matches(groups, row);
-          var found = ok && active ? VaultSearch.hits(groups, row) : [];
-          var inTitle = [];
-          var inLine = [];
-          var hitTags = [];
-          var hitFolder = false;
-          var hitSource = false;
-          var hitPin = false;
-          found.forEach(function (term) {
-            if (term.key === '') { inTitle.push(term.value); inLine.push(term.value); }
-            else if (term.key === 'title') { inTitle.push(term.value); }
-            else if (term.key === 'tag') { hitTags.push(term.value.replace(/^#/, '')); }
-            else if (term.key === 'folder') { hitFolder = true; }
-            else if (term.key === 'source') { hitSource = true; }
-            else if (term.key === 'is') { hitPin = true; }
-          });
-          underline(row.elTitle, row.title, inTitle);
-          underline(row.elLine, row.text, inLine);
-          each(row.tr.querySelectorAll('.e-tag'), function (el) {
-            el.classList.toggle('is-hit', hitTags.indexOf(el.textContent.replace(/^#/, '').toLowerCase()) !== -1);
-          });
-          if (row.elFolder) { row.elFolder.classList.toggle('is-hit', hitFolder); }
-          if (row.elSource) { row.elSource.classList.toggle('is-hit', hitSource); }
-          if (row.elPin) { row.elPin.classList.toggle('is-hit', hitPin); }
-          row.tr.classList.toggle('is-out', !ok);
-          if (row.elOut) { row.elOut.hidden = ok; }
-          if (ok) { kept += 1; }
-        });
-        count.textContent = kept + ' of ' + rows.length + ' conversations';
-        note.textContent = active && noteText ? noteText : '';
-        clear.disabled = !active;
-        each(chips, function (chip) {
-          chip.setAttribute('aria-pressed', active && chip.getAttribute('data-query') === query ? 'true' : 'false');
-        });
-      }
-
-      each(chips, function (chip) {
-        chip.addEventListener('click', function () {
-          var again = chip.getAttribute('aria-pressed') === 'true';
-          if (again) { run('', ''); } else { run(chip.getAttribute('data-query'), chip.getAttribute('data-note')); }
-        });
-      });
-      clear.addEventListener('click', function () {
-        run('', '');
-        if (chips.length) { chips[0].focus(); }
-      });
-    }
-
-    /* ---------- 3. compare two saves ---------- */
-    function compareDemo() {
-      var demo = document.getElementById('compare-demo');
-      if (!demo) { return; }
-      var buttons = demo.querySelectorAll('.seg__btn');
-      var status = demo.querySelector('.demo__status');
-      var added = demo.querySelectorAll('.rec--new');
-      /* the comparison line is the one already written in the page, so it reads the same before and after */
-      var compareLine = status.innerHTML;
-      var lines = {
-        first: 'First save, Nov 18, 2026: 148 messages.',
-        second: 'Second save, Dec 09, 2026: 386 messages. The first save is still kept.'
-      };
-
-      function show(view) {
-        demo.setAttribute('data-view', view);
-        each(buttons, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false'); });
-        each(added, function (tr) {
-          if (view === 'first') { tr.setAttribute('aria-hidden', 'true'); } else { tr.removeAttribute('aria-hidden'); }
-        });
-        if (view === 'compare') { status.innerHTML = compareLine; } else { status.textContent = lines[view]; }
-      }
-
-      /* the comparison is the tallest view: hold its height so the page below never moves */
-      function hold() {
-        demo.style.minHeight = '';
-        if (demo.getAttribute('data-view') === 'compare') { demo.style.minHeight = demo.offsetHeight + 'px'; }
-      }
-      hold();
-      window.addEventListener('resize', hold);
-      window.addEventListener('load', hold);
-      if (document.fonts && document.fonts.ready && document.fonts.ready.then) { document.fonts.ready.then(hold, hold); }
-
-      each(buttons, function (b) {
-        b.addEventListener('click', function () {
-          demo.classList.add('is-live');
-          show(b.getAttribute('data-view'));
-        });
-      });
-    }
-
     function init() {
       try {
-        searchDemo();
-        compareDemo();
         handoff();
       } catch (err) {
         /* whatever went wrong, the page keeps its readable state: the first example, standing still */
