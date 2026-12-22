@@ -38,7 +38,7 @@
   </div>
 
   <figure class="handoff wrap" id="handoff" aria-describedby="handoff-about">
-    <p class="sr-only" id="handoff-about">Five example conversations are shown in turn: a health diary, a novel draft, a documentary script, a master's thesis and a café plan. In each, the chat hits its length limit, and a new chat in another assistant does not know the earlier conversation. Saved in your archive and exported as a file, the conversation carries on there.</p>
+    <p class="sr-only" id="handoff-about">Four example conversations are shown in turn: a health diary, a novel draft, a documentary script and a master's thesis. In each, the chat hits its length limit, and a new chat in another assistant does not know the earlier conversation. Saved in your archive and exported as a file, the conversation carries on there.</p>
 
     <div class="handoff__stations">
       <div class="station station--from card" role="group" aria-labelledby="station-from">
@@ -61,19 +61,7 @@
 
       <div class="station station--vault" role="group" aria-labelledby="station-vault">
         <p class="station__head"><span class="station__name" id="station-vault">Your archive</span> <span class="station__sub">in your browser</span></p>
-        <div class="vault">
-          <svg class="keepsake" viewBox="0 0 184 182" aria-hidden="true" focusable="false">
-            <path class="keepsake__bubble" d="M28 6H126A24 24 0 0 1 150 30V80A24 24 0 0 1 126 104H42L10 128L18 101A24 24 0 0 1 4 80V30A24 24 0 0 1 28 6Z"/>
-            <path class="keepsake__lines" d="M27 33H112M27 55H126M27 77H80"/>
-            <g class="keepsake__file">
-              <path class="keepsake__doc" d="M114 62H156L178 84V150A12 12 0 0 1 166 162H114A12 12 0 0 1 102 150V74A12 12 0 0 1 114 62Z"/>
-              <path class="keepsake__fold" d="M156 62V84H178Z"/>
-              <path class="keepsake__arrow" d="M140 100V170M126 156L140 170L154 156"/>
-            </g>
-          </svg>
-          <p class="kept ex"><span class="ex__item is-shown"><span class="kept__title">Health diary: symptoms and test results</span> <span class="kept__meta"><span class="kept__range">Aug 12 – Dec 09, 2026</span><span class="sr-only"> · </span><span class="kept__count">512 messages</span></span></span></p>
-          <p class="saved"><span class="pill pill--mint"><span class="check" aria-hidden="true"></span>Saved to device</span></p>
-        </div>
+        <div class="popup ex"><img class="ex__item is-shown" src="assets/popup-348x353@2x.png" alt="The extension's popup: Saved to device, Health diary: symptoms and test results, ChatGPT, 512 messages, 4 months, with Download Markdown and Open in archive" width="348" height="362"></div>
       </div>
 
       <p class="route route--carry">
@@ -83,7 +71,7 @@
       </p>
 
       <div class="station station--to card" role="group" aria-labelledby="station-to">
-        <p class="station__head"><span class="station__name" id="station-to">Another assistant</span> <span class="station__sub">Claude, for example</span></p>
+        <p class="station__head"><span class="station__name" id="station-to">Another assistant</span> <span class="station__sub" id="station-to-sub">Claude, for example</span></p>
         <div class="ex">
           <div class="ex__item is-shown">
             <p class="msg msg--user msg--ask"><span class="sr-only">user, in a new chat: </span><span class="ex__ask">Is this the same pattern as March?</span></p>
@@ -133,7 +121,7 @@
     <h2>What it does</h2>
   </div>
 
-  <div class="feature feature--archive wrap">
+  <div class="feature feature--side wrap">
     <div class="feature__text">
       <h3>Your own archive</h3>
       <p>Every saved chat lands in one place in your browser, with its title, source and date. Pin the ones you return to, and sort the rest with folders and tags.</p>
@@ -154,90 +142,22 @@
     </figure>
   </div>
 
-  <div class="feature feature--find spread spread--a wrap">
-    <h3>Find it again</h3>
-    <p class="spread__lede">Search every saved message. Use exact phrases, OR, exclusions, and filters for tags, folders and titles.</p>
-
-    <div class="demo demo--search" id="search-demo">
-      <div class="demo__controls needs-js">
-        <p class="demo__label" id="search-label">Search your chats</p>
-        <div class="chips" role="group" aria-labelledby="search-label">
-          <button type="button" class="chip" aria-pressed="false" data-query="ferry" data-note="One word.">ferry</button>
-          <button type="button" class="chip" aria-pressed="false" data-query="&quot;sample section&quot;" data-note="Quotes: an exact phrase.">"sample section"</button>
-          <button type="button" class="chip" aria-pressed="false" data-query="letter OR landlord" data-note="OR: either side may match.">letter OR landlord</button>
-          <button type="button" class="chip" aria-pressed="false" data-query="still -ferry" data-note="A minus sign: leave that word out.">still -ferry</button>
-          <button type="button" class="chip" aria-pressed="false" data-query="tag:novel" data-note="A filter: this tag only.">tag:novel</button>
-          <button type="button" class="chip" aria-pressed="false" data-query="is:pinned" data-note="A filter: pinned chats only.">is:pinned</button>
-          <button type="button" class="chip chip--clear" data-clear disabled>Clear search</button>
-        </div>
-      </div>
-      <ul class="chatlist" aria-label="Five example conversations, narrowed by the search chosen above" aria-describedby="search-status">
-        <li class="chat" data-pinned="true">
-          <p class="chat__name"><span class="e-out sr-only" hidden>Not a match: </span><span class="e-pin" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg></span><span class="sr-only">Pinned: </span><span class="e-title">Health diary: symptoms and test results</span></p>
-          <p class="e-line">Headaches again, three mornings this week. Same pattern as March?</p>
-          <p class="chat__pills"><span class="pill e-source">ChatGPT</span> <span class="pill pill--folder e-folder">Health</span> <span class="pill e-tag">#health</span></p>
-        </li>
-        <li class="chat">
-          <p class="chat__name"><span class="e-out sr-only" hidden>Not a match: </span><span class="e-title">Novel draft: The Salt Year</span></p>
-          <p class="e-line">Chapter 23: she finally reads the letter. Keep it under two pages.</p>
-          <p class="chat__pills"><span class="pill e-source">ChatGPT</span> <span class="pill pill--folder e-folder">Writing</span> <span class="pill e-tag">#novel</span></p>
-        </li>
-        <li class="chat">
-          <p class="chat__name"><span class="e-out sr-only" hidden>Not a match: </span><span class="e-title">Documentary script: The Last Ferry</span></p>
-          <p class="e-line">Act two still sags after the storm. Can the harbour interview come earlier?</p>
-          <p class="chat__pills"><span class="pill e-source">ChatGPT</span> <span class="pill pill--folder e-folder">Film</span> <span class="pill e-tag">#film</span> <span class="pill e-tag">#script</span></p>
-        </li>
-        <li class="chat">
-          <p class="chat__name"><span class="e-out sr-only" hidden>Not a match: </span><span class="e-title">Master's thesis: methods and literature</span></p>
-          <p class="e-line">My advisor says the sample section is thin. Her notes are below.</p>
-          <p class="chat__pills"><span class="pill e-source">Claude</span> <span class="pill pill--folder e-folder">Study</span> <span class="pill e-tag">#thesis</span></p>
-        </li>
-        <li class="chat">
-          <p class="chat__name"><span class="e-out sr-only" hidden>Not a match: </span><span class="e-title">Café plan: budget, menu, lease</span></p>
-          <p class="e-line">The landlord wants 10% more. Does the budget still work with 28 seats?</p>
-          <p class="chat__pills"><span class="pill e-source">Gemini</span> <span class="pill pill--folder e-folder">Café</span> <span class="pill e-tag">#budget</span></p>
-        </li>
-      </ul>
-      <p class="demo__status" id="search-status" role="status"><span class="demo__count">5 of 5 conversations</span> <span class="demo__note"></span></p>
+  <div class="feature feature--side wrap">
+    <div class="feature__text">
+      <h3>Find it again</h3>
+      <p>Search every saved message. Use exact phrases, OR, exclusions, and filters for tags, folders and titles.</p>
     </div>
-
     <figure class="plate plate--search">
       <div class="frame"><span class="crop"><img class="shot" src="assets/search-1280x800.png" alt="A search for advisor in the archive: the library narrows to Master's thesis: methods and literature, and the thesis is open beside it at match 1 of 4, with advisor highlighted in My advisor says the sample section is thin" width="1280" height="800" loading="lazy"></span></div>
       <p class="plate__more"><a href="assets/search-1280x800.png">Open the full-size screenshot<span class="sr-only"> of search</span></a></p>
     </figure>
   </div>
 
-  <div class="feature feature--changed spread spread--b wrap">
-    <h3>See what changed</h3>
-    <p class="spread__lede">Save the same chat again later and the earlier copy is kept. Compare two saves to see which messages were added, removed or edited.</p>
-
-    <div class="demo demo--compare" id="compare-demo" data-view="compare">
-      <div class="demo__controls needs-js">
-        <div class="seg" role="group" aria-label="Which save to show">
-          <button type="button" class="seg__btn" aria-pressed="false" data-view="first">First save</button>
-          <button type="button" class="seg__btn" aria-pressed="false" data-view="second">Second save</button>
-          <button type="button" class="seg__btn" aria-pressed="true" data-view="compare">Compare</button>
-        </div>
-      </div>
-      <div class="thread card">
-        <p class="chat-title" id="thread-title">Documentary script: The Last Ferry</p>
-        <ol class="thread__list" aria-labelledby="thread-title" aria-describedby="compare-status">
-          <li class="rec rec--user"><span class="rec__role">user</span> <span class="rec__text">Act one is locked. For the storm night, whose voice do we hear first?</span></li>
-          <li class="rec rec--bot"><span class="rec__role">assistant</span> <span class="rec__text">Draft 4, scene 9: the deckhand's radio log, then silence…</span></li>
-          <li class="rec rec--user rec--new"><span class="rec__role">user</span> <span class="rec__new">new</span> <span class="rec__text">Act two still sags after the storm. Can the harbour interview come earlier?</span></li>
-          <li class="rec rec--bot rec--new"><span class="rec__role">assistant</span> <span class="rec__new">new</span> <span class="rec__text">Draft 7, scene 14: open on the empty ticket booth…</span></li>
-        </ol>
-      </div>
-      <p class="demo__status" id="compare-status" role="status">First save, Nov 18, 2026: 148 messages. Second save, Dec 09, 2026: 386 messages.<span class="sr-only"> Compared: 238 new messages, 0 changed, 0 missing, 148 unchanged.</span></p>
-      <ul class="tally" aria-hidden="true">
-        <li class="pill pill--mint"><b>238</b> new messages</li>
-        <li class="pill pill--plain"><b>0</b> changed</li>
-        <li class="pill pill--coral"><b>0</b> missing</li>
-        <li class="pill pill--plain"><b>148</b> unchanged</li>
-      </ul>
-      <p class="legend"><span class="pill pill--mint">new</span> <span class="pill pill--coral">removed</span> <span class="legend__none">none here</span></p>
+  <div class="feature feature--side feature--flip wrap">
+    <div class="feature__text">
+      <h3>See what changed</h3>
+      <p>Save the same chat again later and the earlier copy is kept. Compare two saves to see which messages were added, removed or edited.</p>
     </div>
-
     <figure class="plate plate--versions">
       <div class="frame"><span class="crop"><img class="shot" src="assets/compare-1280x800.png" alt="Documentary script: The Last Ferry compared across two saves: before Nov 18, 2026 with 148 records, after Dec 09, 2026 with 386; 238 new, 0 changed, 0 missing, 148 unchanged, with the newly captured messages listed below" width="1280" height="800" loading="lazy"></span></div>
       <p class="plate__more"><a href="assets/compare-1280x800.png">Open the full-size screenshot<span class="sr-only"> of the comparison</span></a></p>
