@@ -46,12 +46,13 @@ if (typeof document !== 'undefined') {
     function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
     /* ---------- the hero: four example chats, each telling its short story in turn ----------
-       Once, when the stage first comes into view, an opening shows the situation without the
-       product: the long chat and a new chat that knows nothing stand side by side; the new chat
-       moves aside, your archive comes in between, and with the exported file the new chat carries on.
+       The long chat is there from the first paint and never hidden. Once, as soon as any of the
+       stage is on screen, an opening shows the situation without the product: a new chat that
+       knows nothing arrives beside the long one; the new chat moves aside, your archive comes in between, and with the exported file the new chat carries on.
        After that, every seven seconds the next example tells the same story, left to middle to right.
        Transform and opacity only, on the final layout, so nothing around it moves.
-       With reduced motion (or without script) the finished first example simply stays. */
+       With reduced motion, without script, or when this file comes late, the finished first
+       example is simply there. */
     function handoff() {
       var fig = document.getElementById('handoff');
       if (!fig) { return; }
@@ -183,7 +184,7 @@ if (typeof document !== 'undefined') {
       }
 
       /* ---- the opening, once per page view ----
-         a. the long chat arrives and runs into its limit;
+         a. the long chat, at its limit, is already there;
          b. a new chat arrives beside it and knows nothing (held long enough to read);
          c. the solution: the new chat moves aside, then 1. you save, 2. your archive, 3. you carry the file. */
       var opened = false;
@@ -196,14 +197,20 @@ if (typeof document !== 'undefined') {
         if (b.left >= a.right - 1) { return { x: Math.round(a.right + GAP - b.left), y: 0 }; }
         return { x: 0, y: Math.round(a.bottom + GAP - b.top) };
       }
-      var leftChat = places[0].items[0];
       var rightChat = places[2].items[0];
-      /* everything the opening brings in; until then the stage keeps its size and shows nothing */
-      var waiting = [fromCard, toCard, vault, routes[0], routes[1], limit,
-        leftChat.querySelector('.chat-title'), leftChat.querySelector('.msg--user'), leftChat.querySelector('.msg--bot'),
+      /* everything the opening brings in. If the page has already shown the finished stage (this
+         file came late and the head's timer took the class away), nothing is hidden again. */
+      var late = !root.classList.contains('hero-opening');
+      var waiting = late ? [] : [toCard, vault, routes[0], routes[1],
         rightChat.querySelector('.msg--ask'), rightChat.querySelector('.turn--blank')].concat(rightEnd(rightChat));
       waiting.forEach(function (el) { el.style.opacity = '0'; });
       root.classList.remove('hero-opening');
+
+      function showAll() {
+        opened = true;
+        waiting.forEach(function (el) { el.removeAttribute('style'); });
+        pauseBtn.hidden = false;
+      }
 
       function open() {
         opened = true;
@@ -211,17 +218,9 @@ if (typeof document !== 'undefined') {
         var s = startShift();
         var wide = s.x !== 0;
         var at = 'translate(' + s.x + 'px,' + s.y + 'px)';
-        var arrive = [{ opacity: 0, transform: 'translateY(10px) scale(.96)' }, { opacity: 1, transform: 'none' }];
-
-        /* a. the long chat */
-        play(fromCard, arrive, 0, 520);
-        play(leftChat.querySelector('.chat-title'), fadeIn, 200, 240, GLIDE);
-        play(leftChat.querySelector('.msg--user'), rise, 360, 460);
-        play(leftChat.querySelector('.msg--bot'), rise, 560, 460);
-        play(limit, popIn, 760, 420);
 
         /* b. the new chat, close beside it, that knows nothing; then hold so it can be read */
-        var B = 1150;
+        var B = 350;
         play(rightChat.querySelector('.msg--ask'), rise, B + 300, 460);
         sorry(rightChat, B + 540);
         var SLIDE = B + 540 + 460 + 1200;
@@ -297,34 +296,18 @@ if (typeof document !== 'undefined') {
       });
       document.addEventListener('visibilitychange', schedule);
 
-      /* the opening starts once the stage sits well up the screen: its centre at or above 70% of the
-         screen's height, or, for a stage taller than the screen, its top at or above 45%. It plays
-         once and, once started, always finishes. A stage already above the screen counts as ready,
-         so the stage is never left empty. */
-      function ready() {
-        var r = stations.getBoundingClientRect();
-        var vh = window.innerHeight || document.documentElement.clientHeight;
-        return r.height <= vh ? r.top + r.height / 2 <= 0.7 * vh : r.top <= 0.45 * vh;
-      }
-      function check() {
-        if (opened || !ready()) { return; }
-        open();
-        window.removeEventListener('scroll', check);
-        window.removeEventListener('resize', check);
-        schedule();
-      }
-      var steps = [];
-      for (var k = 0; k <= 20; k += 1) { steps.push(k / 20); }
-      /* wakes up as the stage moves through the top 70% of the screen; scroll and resize cover the rest */
-      new IntersectionObserver(check, { rootMargin: '0px 0px -30% 0px', threshold: steps }).observe(stations);
-      window.addEventListener('scroll', check, { passive: true });
-      window.addEventListener('resize', check);
-      /* the cycle only turns while some of the stage is on screen */
+      /* the opening starts by itself as soon as any part of the stage is on screen, with no scroll
+         needed. A stage already above the screen is shown finished. The cycle, too, only turns
+         while some of the stage is on screen. */
+      if (late) { showAll(); }
       new IntersectionObserver(function (entries) {
-        inView = entries[entries.length - 1].isIntersecting;
+        var last = entries[entries.length - 1];
+        inView = last.isIntersecting;
+        if (!opened) {
+          if (inView) { open(); } else if (last.boundingClientRect.bottom <= 0) { showAll(); }
+        }
         schedule();
       }).observe(stations);
-      check();
     }
 
     function init() {

@@ -154,9 +154,9 @@ figure{margin:0}
 .route__arrow--h .route__dots{stroke-dasharray:.1 9.9 .1 9.9 .1 9.9 .1 9.9 .1 9.9 .1 9.9 .1 9.9 .1 9.9 .1 19.9}
 .route__arrow--v .route__dots{stroke-dasharray:.1 6.3 .1 6.3 .1 6.3 .1 6.3 .1 6.3 .1 17.9}
 .route__arrow marker{overflow:visible}
-/* until the opening has placed everything, the middle and the right-hand card wait unseen */
-/* set by script only when the opening will play: the stage keeps its size but starts empty */
-.hero-opening .handoff .route,.hero-opening .handoff .station{opacity:0}
+/* set by script only when the opening will play: the long chat shows from the first paint, the rest
+   waits unseen in its place. The head's timer takes the class away if site.js is late. */
+.hero-opening .handoff .route,.hero-opening .handoff .station:not(.station--from){opacity:0}
 
 @keyframes pop{
   from{transform:scale(.85);opacity:0}
