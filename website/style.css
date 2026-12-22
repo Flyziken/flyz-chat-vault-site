@@ -319,6 +319,7 @@ html:not(.js) .needs-js{display:none}
 .foot{font-size:.9375rem;font-weight:700}
 .foot__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding:8px 0 40px}
 .foot__links{display:flex;gap:6px}
+.foot__tm{flex-basis:100%;margin:0;font-size:.8125rem;font-weight:400;line-height:1.5}
 .foot a{padding:8px 16px 9px;border-radius:999px;background:var(--cloud);text-decoration:none;line-height:1.2}
 .foot a:hover{background:var(--white)}
 
