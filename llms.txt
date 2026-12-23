@@ -1,8 +1,8 @@
 # AI Chat Exporter
 
-> Public support and privacy documentation for a browser extension that manually captures supported ChatGPT, Claude and experimental Gemini conversations into browser storage for local search and archive export.
+> Public support and privacy documentation for a browser extension that manually captures supported ChatGPT, Claude and Gemini conversations into browser storage for local search and archive export.
 
-Support repository only; extension source is not published here. Optional at-rest encryption. Captures can be incomplete. Independent of providers. Do not share conversation contents in public issues. Availability or store distribution must be checked separately.
+Support repository only; extension source is not published here. Optional at-rest encryption. Independent of providers. Do not share conversation contents in public issues. Availability or store distribution must be checked separately.
 
 ## Documentation
 

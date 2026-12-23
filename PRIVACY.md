@@ -8,7 +8,7 @@ AI Chat Exporter is a browser extension that lets you save, search, and export c
 
 Only after you affirmatively acknowledge the in-extension disclosure and click **Save this conversation**, the extension may read the open conversation's messages, title, message roles, timestamps, accessible images, relevant tool-call/result information, and limited API event-count metadata. If you choose to import a JSON, ZIP or password-protected `.fvault` backup file, the file is read locally. The extension may also record source URLs or source conversation identifiers in its local archive for reference.
 
-The extension **does not run an automatic background collector** or watch your browsing history. Chrome grants temporary `activeTab` access to the current tab when you click the extension's toolbar button; the extension reads conversation content only after you acknowledge the disclosure and press **Save**.
+The extension **does not run an automatic background collector** or watch your browsing history. Chrome grants temporary `activeTab` access to the current tab when you click the extension's toolbar button; the extension reads conversation content only after you acknowledge the disclosure and press **Save**. The extension does not read unrelated Google account data or automatically monitor sessions.
 
 ## Where information is processed and stored
 
@@ -58,10 +58,6 @@ Information accessed through browser extension APIs is used only to provide the 
 AI Chat Exporter yalnızca kullanıcı açıkça izin verip **konuşmayı kaydet** düğmesine bastığında desteklenen ChatGPT/Claude/Gemini sayfasındaki okunabilir konuşma içeriğini ve erişilebilir görselleri okur. İçerik tarayıcının yerel IndexedDB deposunda tutulur; Flyz'e ait sunuculara gönderilmez. Hizmet sağlayıcıların kendi sunucularına, mevcut oturum aracılığıyla okuma istekleri yapılabilir.
 
 Cihazdaki şifreleme isteğe bağlıdır ve varsayılan olarak kapalıdır. Şifresiz ZIP/JSON/PDF dışa aktarımları hassas veri içerebilir. Kayıtlar kullanıcı tarafından silinebilir; SSD'nin daha önce boşaltılmış bloklarının güvenli silindiği garanti edilmez. Kaynak sohbetlerin eksiksiz yakalandığı garanti edilmez. Veriler reklam, üçüncü taraf satış veya model eğitimi için kullanılmaz. İlgili ayrıntılar yukarıdaki İngilizce politikada yer alır.
-
-## Gemini-specific limitations
-
-Gemini web support is experimental and **partial DOM capture only**: only messages actually loaded and visible to the user's signed-in conversation page can be collected. It cannot prove complete server-side history. The extension does not read unrelated Google account data or automatically monitor sessions. User confirmation is required. Some same-origin media loading may use the signed-in page; nothing is transmitted to a Flyz-operated service.
 
 ## Ownership and copying
 
