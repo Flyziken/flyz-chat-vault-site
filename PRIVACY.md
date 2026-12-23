@@ -1,6 +1,6 @@
 # AI Chat Exporter — Privacy Policy
 
-**Effective date: December 3, 2026** (applies to version 1.0.0; previous version November 23, 2026)
+**Effective date: December 23, 2026** (applies to version 1.4.0; previous version December 3, 2026)
 
 AI Chat Exporter is a browser extension that lets you save, search, and export copies of conversations from supported ChatGPT, Claude and Gemini web pages. The product's sole purpose is to create and manage a **user-controlled, local conversation archive**.
 
