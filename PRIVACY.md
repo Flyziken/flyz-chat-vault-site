@@ -14,7 +14,7 @@ The extension **does not run an automatic background collector** or watch your b
 
 Captured conversations and imported files are stored in your **browser profile's local IndexedDB**. AI Chat Exporter does not operate an analytics endpoint, remote backup service, account server, or advertisement tracker and **does not send your chats, attachments, or passwords to Flyz-controlled servers**.
 
-When you choose "Save this conversation", the extension reads that conversation from the ChatGPT or Claude page you have open, using the session you are already signed in with. It makes read-only requests to the same site only, never to any other server, and it never stores your password or session credentials. The saved copy stays in your browser's local storage on this device.
+When you choose "Save this conversation", the extension reads that conversation from the ChatGPT, Claude or Gemini page you have open, using the session you are already signed in with. It makes read-only requests to the same site only, never to any other server, and it never stores your password or session credentials. The saved copy stays in your browser's local storage on this device.
 
 ## Permissions and purpose
 
