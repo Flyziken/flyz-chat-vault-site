@@ -1,20 +1,20 @@
 # AI Chat Exporter — Privacy Policy
 
-**Effective date: December 3, 2026** (applies to version 1.0.0; previous version November 23, 2026)
+**Effective date: December 23, 2026** (applies to version 1.4.0; previous version December 3, 2026)
 
 AI Chat Exporter is a browser extension that lets you save, search, and export copies of conversations from supported ChatGPT, Claude and Gemini web pages. The product's sole purpose is to create and manage a **user-controlled, local conversation archive**.
 
 ## What information is accessed
 
-Only after you affirmatively acknowledge the in-extension disclosure and click **Save this conversation**, the extension may read the open conversation's messages, title, message roles, timestamps, accessible images, relevant tool-call/result information, and limited API event-count metadata. If you choose to import a JSON, ZIP or password-protected `.fvault` backup file, the file is read locally. The extension may also record source URLs or source conversation identifiers in its local archive for reference.
+Only after you affirmatively acknowledge the in-extension disclosure and click **Save this conversation**, the extension may read the open conversation's messages, title, message roles, timestamps, accessible images, relevant tool-call/result information, attached text and documents in the conversation, and limited API event-count metadata. If you choose to import a JSON, ZIP or password-protected `.fvault` backup file, the file is read locally. The extension may also record source URLs or source conversation identifiers in its local archive for reference.
 
-The extension **does not run an automatic background collector** or watch your browsing history. Chrome grants temporary `activeTab` access to the current tab when you click the extension's toolbar button; the extension reads conversation content only after you acknowledge the disclosure and press **Save**.
+The extension **does not run an automatic background collector** or watch your browsing history. Chrome grants temporary `activeTab` access to the current tab when you click the extension's toolbar button; the extension reads conversation content only after you acknowledge the disclosure and press **Save**. The extension does not read unrelated Google account data or automatically monitor sessions.
 
 ## Where information is processed and stored
 
 Captured conversations and imported files are stored in your **browser profile's local IndexedDB**. AI Chat Exporter does not operate an analytics endpoint, remote backup service, account server, or advertisement tracker and **does not send your chats, attachments, or passwords to Flyz-controlled servers**.
 
-When you choose "Save this conversation", the extension reads that conversation from the ChatGPT or Claude page you have open, using the session you are already signed in with. It makes read-only requests to the same site only, never to any other server, and it never stores your password or session credentials. The saved copy stays in your browser's local storage on this device.
+When you choose "Save this conversation", the extension reads that conversation from the ChatGPT, Claude or Gemini page you have open, using the session you are already signed in with. It makes read-only requests to the same site only, never to any other server, and it never stores your password or session credentials. The saved copy stays in your browser's local storage on this device.
 
 ## Permissions and purpose
 
@@ -33,7 +33,7 @@ Ordinary exports such as JSON, ZIP, Markdown (including the Obsidian note), TXT,
 
 ## Retention, deletion, and user choices
 
-You choose what to capture and may delete individual conversations from the archive UI; deleting a conversation also deletes all of its historical versions and the images linked only to it. There is currently no option to delete a single historical version on its own. You may also remove the extension and its browser-local data. Your capture-consent choice and your last-used export format are stored in the extension's local storage; no conversation content is stored there. Local data is retained until removed by you, browser data clearing, or profile deletion. Deleting data in the application does not guarantee forensic erasure of previously freed SSD blocks or OS backups. Exported files must be deleted separately.
+You choose what to capture and may delete individual conversations from the archive UI; deleting a conversation also deletes all of its historical versions and the images linked only to it. There is currently no option to delete a single historical version on its own. You may also remove the extension and its browser-local data. The extension's local storage holds four things: your capture-consent choice, your last-used export format, your saved searches (each one's name and search text; while device encryption is on they are kept encrypted inside the archive instead) and a note that you have seen the Pro announcement. No conversation content is stored there. Local data is retained until removed by you, browser data clearing, or profile deletion. Deleting data in the application does not guarantee forensic erasure of previously freed SSD blocks or OS backups. Exported files must be deleted separately.
 
 The extension does **not sell** personal data and does not use conversations for targeted ads, profiling, model training, or unrelated purposes. No information is sold to advertisers.
 
@@ -55,13 +55,9 @@ Information accessed through browser extension APIs is used only to provide the 
 
 # Gizlilik politikası (Türkçe özet)
 
-AI Chat Exporter yalnızca kullanıcı açıkça izin verip **konuşmayı kaydet** düğmesine bastığında desteklenen ChatGPT/Claude/Gemini sayfasındaki okunabilir konuşma içeriğini ve erişilebilir görselleri okur. İçerik tarayıcının yerel IndexedDB deposunda tutulur; Flyz'e ait sunuculara gönderilmez. Hizmet sağlayıcıların kendi sunucularına, mevcut oturum aracılığıyla okuma istekleri yapılabilir.
+AI Chat Exporter yalnızca kullanıcı açıkça izin verip **konuşmayı kaydet** düğmesine bastığında desteklenen ChatGPT/Claude/Gemini sayfasındaki okunabilir konuşma içeriğini, erişilebilir görselleri, sohbete eklenen metinleri ve sohbetteki belgeleri okur. İçerik tarayıcının yerel IndexedDB deposunda tutulur; Flyz'e ait sunuculara gönderilmez. Hizmet sağlayıcıların kendi sunucularına, mevcut oturum aracılığıyla okuma istekleri yapılabilir.
 
 Cihazdaki şifreleme isteğe bağlıdır ve varsayılan olarak kapalıdır. Şifresiz ZIP/JSON/PDF dışa aktarımları hassas veri içerebilir. Kayıtlar kullanıcı tarafından silinebilir; SSD'nin daha önce boşaltılmış bloklarının güvenli silindiği garanti edilmez. Kaynak sohbetlerin eksiksiz yakalandığı garanti edilmez. Veriler reklam, üçüncü taraf satış veya model eğitimi için kullanılmaz. İlgili ayrıntılar yukarıdaki İngilizce politikada yer alır.
-
-## Gemini-specific limitations
-
-Gemini web support is experimental and **partial DOM capture only**: only messages actually loaded and visible to the user's signed-in conversation page can be collected. It cannot prove complete server-side history. The extension does not read unrelated Google account data or automatically monitor sessions. User confirmation is required. Some same-origin media loading may use the signed-in page; nothing is transmitted to a Flyz-operated service.
 
 ## Ownership and copying
 
